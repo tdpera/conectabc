@@ -3,7 +3,7 @@
  * Relógio do app. No modo demonstração, `?agora=2027-02-01` simula outra data
  * (útil para ver o fim do mês grátis). Fora da demo, sempre o horário real.
  */
-const KEY = "conectabc:agora";
+const KEY = "atlasbc:agora";
 
 export function initClock(demo: boolean) {
   if (typeof window === "undefined" || !demo) return;

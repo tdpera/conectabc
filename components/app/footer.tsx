@@ -37,7 +37,7 @@ export function Footer() {
             </div>
           </div>
         </div>
-        <p className="mt-12 text-xs text-white/35">© {new Date().getFullYear()} ConectaBC · Balneário Camboriú, SC</p>
+        <p className="mt-12 text-xs text-white/35">© {new Date().getFullYear()} AtlasBC · Balneário Camboriú, SC</p>
       </div>
     </footer>
   );

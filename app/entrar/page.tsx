@@ -62,7 +62,7 @@ function SignIn() {
               </Button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-ink-faint">Ou use voce@demo.conectabc · senha demo1234</p>
+          <p className="mt-2 text-xs text-ink-faint">Ou use voce@demo.atlasbc · senha demo1234</p>
         </div>
       )}
       <Button variant="outline" size="lg" className="w-full" loading={busy === "google"} icon={<GoogleIcon />} onClick={() => go("google", () => backend.signInWithGoogle())}>

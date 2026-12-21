@@ -57,7 +57,7 @@ export function fitPoints(samples: Float32Array, n: number, jitter = 0.01, seed 
   return out;
 }
 
-/** Amostra pixels de "ConectaBC" escrito com a fonte de display. Precisa do DOM. */
+/** Amostra pixels de "AtlasBC" escrito com a fonte de display. Precisa do DOM. */
 export async function logoPoints(n: number, width = 5): Promise<Float32Array> {
   await document.fonts?.ready;
   const family = getComputedStyle(document.documentElement).getPropertyValue("--font-onest").trim() || "sans-serif";
@@ -71,7 +71,7 @@ export async function logoPoints(n: number, width = 5): Promise<Float32Array> {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = `800 230px ${family}`;
-  ctx.fillText("ConectaBC", W / 2, H / 2);
+  ctx.fillText("AtlasBC", W / 2, H / 2);
   const data = ctx.getImageData(0, 0, W, H).data;
   // limites reais do texto para centralizar
   let minX = W, maxX = 0, minY = H, maxY = 0;

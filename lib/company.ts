@@ -4,7 +4,7 @@
  * até ser substituído. Peça a um advogado para revisar os textos antes do lançamento.
  */
 export const COMPANY = {
-  brand: "ConectaBC",
+  brand: "AtlasBC",
   /**
    * "cpf": você opera como pessoa física. O site mostra só o seu nome e a cidade
    * (o número do CPF e o endereço residencial não são publicados).

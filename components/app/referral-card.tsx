@@ -12,7 +12,7 @@ export function ReferralCard() {
   const link = () => `${window.location.origin}/cadastro?indicacao=${code}`;
   const copy = (text: string) => navigator.clipboard.writeText(text).then(() => toast.success("Copiado!")).catch(() => toast.error("Não foi possível copiar", text));
   const share = async () => {
-    const data = { title: "ConectaBC", text: `Use meu código ${code} no ConectaBC e ganhe ${REFERRAL_PERCENT}% de desconto por ${REFERRAL_MONTHS} meses.`, url: link() };
+    const data = { title: "AtlasBC", text: `Use meu código ${code} no AtlasBC e ganhe ${REFERRAL_PERCENT}% de desconto por ${REFERRAL_MONTHS} meses.`, url: link() };
     if (!navigator.share) return copy(`${data.text} ${data.url}`);
     await navigator.share(data).catch(() => {}); // a pessoa fechou a janela
   };

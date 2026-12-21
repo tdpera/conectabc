@@ -6,7 +6,7 @@ import { FOUNDER_LIMIT, PRICE_LABEL, REFERRAL_MONTHS, REFERRAL_PERCENT, REFERRAL
 
 export const metadata: Metadata = {
   title: "Termos de Uso",
-  description: "Regras de uso da rede ConectaBC: assinatura, mês grátis, indicação, cancelamento e conduta dos membros.",
+  description: "Regras de uso da rede AtlasBC: assinatura, mês grátis, indicação, cancelamento e conduta dos membros.",
 };
 
 const TOC = [

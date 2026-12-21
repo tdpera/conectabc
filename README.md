@@ -1,4 +1,4 @@
-# ConectaBC
+# AtlasBC
 
 A rede privada de negócios de Balneário Camboriú: um mapa onde donos de negócios se encontram, um chat para conversar e um sistema de parcerias para formalizar colaborações. B2B, em português, para desktop e celular.
 

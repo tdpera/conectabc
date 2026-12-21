@@ -44,7 +44,7 @@ export default function Page() {
           >
             Cancelar assinatura (simulação)
           </Button>
-          <Button variant="ghost" className="mt-2 w-full" onClick={() => router.push("/painel/assinatura")}>Voltar ao ConectaBC</Button>
+          <Button variant="ghost" className="mt-2 w-full" onClick={() => router.push("/painel/assinatura")}>Voltar ao AtlasBC</Button>
         </motion.div>
       </main>
     </RequireMember>

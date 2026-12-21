@@ -154,7 +154,7 @@ function Chat() {
 }
 
 const SUGGESTIONS = [
-  "Olá! Vi seu perfil no ConectaBC e acho que nossos negócios combinam. Podemos conversar?",
+  "Olá! Vi seu perfil no AtlasBC e acho que nossos negócios combinam. Podemos conversar?",
   "Oi! Que tal trocarmos indicações de clientes?",
   "Olá! Tenho interesse no benefício para parceiros que vocês oferecem.",
 ];

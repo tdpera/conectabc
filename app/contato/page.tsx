@@ -6,7 +6,7 @@ import { COMPANY, formatWhatsapp, isPlaceholder, whatsappHref } from "@/lib/comp
 
 export const metadata: Metadata = {
   title: "Contato",
-  description: "Fale com o ConectaBC: suporte, assinatura, privacidade e parcerias.",
+  description: "Fale com o AtlasBC: suporte, assinatura, privacidade e parcerias.",
 };
 
 export default function Page() {

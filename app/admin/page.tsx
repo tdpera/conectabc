@@ -60,7 +60,7 @@ function Admin() {
 
   const download = () => {
     const url = URL.createObjectURL(new Blob([toCsv(rows)], { type: "text/csv;charset=utf-8" }));
-    const a = Object.assign(document.createElement("a"), { href: url, download: `conectabc-empresas-${new Date().toISOString().slice(0, 10)}.csv` });
+    const a = Object.assign(document.createElement("a"), { href: url, download: `atlasbc-empresas-${new Date().toISOString().slice(0, 10)}.csv` });
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };

@@ -6,8 +6,8 @@ import { PRICE_CENTS } from "./plan";
  * telefones usam o prefixo fictício 0000 e não recebem mensagens.
  */
 
-export const DEMO_USER = { id: "u-demo", email: "voce@demo.conectabc", name: "Marina (demo)", isAdmin: false };
-export const DEMO_ADMIN = { id: "u-admin", email: "admin@demo.conectabc", name: "Administração (demo)", isAdmin: true };
+export const DEMO_USER = { id: "u-demo", email: "voce@demo.atlasbc", name: "Marina (demo)", isAdmin: false };
+export const DEMO_ADMIN = { id: "u-admin", email: "admin@demo.atlasbc", name: "Administração (demo)", isAdmin: true };
 
 type Row = [
   name: string,
@@ -92,7 +92,7 @@ export function buildSeed(base = Date.now()): DemoDb {
   const businesses: Business[] = ROWS.map((r, i) => {
     const [name, category, neighborhood, lat, lng, description, idealPartners, partnerOffer, hours, address, sub] = r;
     const ownerId = i === 0 ? DEMO_USER.id : `u-${i}`;
-    if (i !== 0) users.push({ id: ownerId, email: `dono${i}@demo.conectabc`, name: `Dono(a) de ${name}`, isAdmin: false });
+    if (i !== 0) users.push({ id: ownerId, email: `dono${i}@demo.atlasbc`, name: `Dono(a) de ${name}`, isAdmin: false });
     if (sub !== "none") {
       subscriptions.push({
         userId: ownerId,

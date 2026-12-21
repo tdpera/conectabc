@@ -28,7 +28,7 @@ export default function Page() {
           <p className="mb-4 flex items-center gap-2 rounded-2xl bg-coral/10 px-3 py-2 text-xs font-semibold text-coral-deep">
             <FlaskConical className="size-4" /> Checkout de demonstração — nenhum valor é cobrado
           </p>
-          <h1 className="font-display text-3xl font-bold">ConectaBC · Membro</h1>
+          <h1 className="font-display text-3xl font-bold">AtlasBC · Membro</h1>
           <p className="mt-1 text-ink-soft">{off ? `${REFERRAL_PRICE_LABEL}/mês por ${REFERRAL_MONTHS} meses, depois ${PRICE_LABEL}` : `${PRICE_LABEL}/mês`}. {trialEnd ? `Primeira cobrança em ${trialEnd.toLocaleDateString("pt-BR")}.` : "Cobrança a partir de hoje."}</p>
           <div className="mt-6 space-y-3">
             <Field label="Número do cartão (fictício)" value="4242 4242 4242 4242" readOnly />

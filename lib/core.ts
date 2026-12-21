@@ -1,5 +1,5 @@
 /**
- * Regras de negócio do ConectaBC, escritas uma única vez e executadas tanto no
+ * Regras de negócio do AtlasBC, escritas uma única vez e executadas tanto no
  * servidor (Supabase, service role) quanto no modo demonstração (memória local).
  * Toda ação re-verifica dono, negócio e direito de acesso — nada é confiado ao cliente.
  */

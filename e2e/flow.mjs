@@ -65,7 +65,7 @@ await page.waitForSelector("main a[href^='/negocio/']", { timeout: 10000 });
 await page.waitForTimeout(800);
 const n = await page.locator("main a[href^='/negocio/']").count();
 check(`assinante vê só negócios com acesso (${n} de 40)`, n > 0 && n < 40);
-await page.evaluate(() => localStorage.removeItem("conectabc:demo-session"));
+await page.evaluate(() => localStorage.removeItem("atlasbc:demo-session"));
 await page.goto(base + "/explorar");
 await page.waitForSelector("text=versão pública", { timeout: 8000 });
 check("visitante vê o mapa público", true);

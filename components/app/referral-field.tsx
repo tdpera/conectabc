@@ -5,7 +5,7 @@ import { Field } from "@/components/ui/field";
 import { backend } from "@/lib/backend";
 import { normalizeCode, REFERRAL_MONTHS, REFERRAL_PERCENT } from "@/lib/plan";
 
-const KEY = "conectabc:indicacao";
+const KEY = "atlasbc:indicacao";
 
 export function savedCode(): string {
   try {

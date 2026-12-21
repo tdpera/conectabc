@@ -14,7 +14,7 @@ import { buttonClass } from "@/components/ui/button";
 import { backend } from "@/lib/backend";
 import { toast } from "@/components/ui/toast";
 
-export const INTRO_DONE = "conectabc:intro-done";
+export const INTRO_DONE = "atlasbc:intro-done";
 
 const MEMBER_NAV = [
   { href: "/painel", label: "Início", icon: Home },
@@ -98,7 +98,7 @@ export function Header() {
           )}
         >
           <nav className={clsx("mx-auto flex h-16 items-center gap-4 px-4 sm:px-6", fullBleed ? "max-w-none" : "max-w-7xl")}>
-            <Link href={user ? "/painel" : "/"} aria-label="ConectaBC, início" className="shrink-0">
+            <Link href={user ? "/painel" : "/"} aria-label="AtlasBC, início" className="shrink-0">
               <Logo light={overHero} />
             </Link>
 

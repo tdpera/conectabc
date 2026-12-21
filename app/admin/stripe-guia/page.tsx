@@ -23,11 +23,11 @@ export default function Page() {
   useEffect(() => setOrigin(process.env.NEXT_PUBLIC_SITE_URL || window.location.origin), []);
   const hook = `${origin}/api/stripe/webhook`;
   const steps: [string, React.ReactNode][] = [
-    ["Crie o produto e o preço", <>No painel do Stripe, crie o produto <strong>ConectaBC · Membro</strong> com preço recorrente <strong>mensal</strong> de <strong>R$ 49,99 (BRL)</strong>. Copie o ID do preço (<code>price_…</code>) para <code>STRIPE_PRICE_ID</code>.</>],
+    ["Crie o produto e o preço", <>No painel do Stripe, crie o produto <strong>AtlasBC · Membro</strong> com preço recorrente <strong>mensal</strong> de <strong>R$ 49,99 (BRL)</strong>. Copie o ID do preço (<code>price_…</code>) para <code>STRIPE_PRICE_ID</code>.</>],
     ["Copie a chave secreta", <>Em Desenvolvedores → Chaves de API, copie a chave secreta (<code>sk_test_…</code> para testes, <code>sk_live_…</code> em produção) para <code>STRIPE_SECRET_KEY</code>.</>],
     ["Cadastre o webhook", <>Em Desenvolvedores → Webhooks, adicione o endpoint abaixo e selecione os eventos listados. Copie o segredo de assinatura (<code>whsec_…</code>) para <code>STRIPE_WEBHOOK_SECRET</code>.</>],
     ["Ative o portal do cliente", <>Em Configurações → Billing → Portal do cliente, permita atualizar a forma de pagamento e cancelar assinaturas.</>],
-    ["Defina a URL pública", <>Configure <code>NEXT_PUBLIC_SITE_URL</code> com o endereço publicado (ex.: <code>https://conectabc.com.br</code>) e publique novamente.</>],
+    ["Defina a URL pública", <>Configure <code>NEXT_PUBLIC_SITE_URL</code> com o endereço publicado (ex.: <code>https://atlasbc.com.br</code>) e publique novamente.</>],
     ["Teste de ponta a ponta", <>Use o cartão de teste <code>4242 4242 4242 4242</code>, confira o status em Assinatura e o painel administrativo, depois troque para as chaves de produção.</>],
   ];
   return (

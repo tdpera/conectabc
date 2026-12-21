@@ -33,7 +33,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!IS_DEMO) return;
     // Mantém abas da demo sincronizadas.
     const onStorage = (e: StorageEvent) => {
-      if (e.key?.startsWith("conectabc:demo")) refresh();
+      if (e.key?.startsWith("atlasbc:demo")) refresh();
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);

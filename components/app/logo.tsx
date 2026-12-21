@@ -24,7 +24,7 @@ export function Logo({ className, light }: { className?: string; light?: boolean
     <span className={clsx("inline-flex items-center gap-2.5", className)}>
       <LogoMark className="size-9" />
       <span className={clsx("font-display text-[1.35rem] font-extrabold tracking-tight", light ? "text-white" : "text-ink")}>
-        Conecta<span className="text-coral">BC</span>
+        Atlas<span className="text-coral">BC</span>
       </span>
     </span>
   );

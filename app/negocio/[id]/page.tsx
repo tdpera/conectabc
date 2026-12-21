@@ -134,7 +134,7 @@ export default function ProfilePage() {
               {b.partnerOffer && (
                 <Section delay={0.3} card accent icon={<Gift className="size-5" />} title="Benefício para parceiros">
                   <p className="text-ink">{b.partnerOffer}</p>
-                  <p className="mt-3 text-xs text-ink-faint">Oferta informal, combinada diretamente entre os negócios. O ConectaBC não intermedeia nem garante benefícios.</p>
+                  <p className="mt-3 text-xs text-ink-faint">Oferta informal, combinada diretamente entre os negócios. O AtlasBC não intermedeia nem garante benefícios.</p>
                 </Section>
               )}
             </div>

@@ -80,7 +80,7 @@ function Subscription() {
     <main className="mx-auto max-w-5xl px-5 pb-32 pt-[calc(var(--hh,96px)+2rem)] sm:px-8 lg:pb-16">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}>
         <h1 className="font-display text-4xl font-bold sm:text-5xl">Assinatura</h1>
-        <p className="mt-2 text-ink-soft">ConectaBC custa {PRICE_LABEL}/mês, cobrados mensalmente em reais, sem fidelidade.</p>
+        <p className="mt-2 text-ink-soft">AtlasBC custa {PRICE_LABEL}/mês, cobrados mensalmente em reais, sem fidelidade.</p>
       </motion.div>
 
       {free && (
@@ -122,7 +122,7 @@ function Subscription() {
               </>
             )}
             <p className="flex items-center justify-center gap-1.5 text-xs text-ink-faint">
-              <Lock className="size-3.5" /> Pagamento seguro processado pelo Stripe. Seu cartão nunca passa pelo ConectaBC.
+              <Lock className="size-3.5" /> Pagamento seguro processado pelo Stripe. Seu cartão nunca passa pelo AtlasBC.
             </p>
           </div>
         </motion.section>
@@ -130,7 +130,7 @@ function Subscription() {
         <motion.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26, duration: 0.8, ease }} className="conic-border rounded-[2rem]">
           <div className="card h-full rounded-[2rem] p-6 sm:p-8">
             <div className="flex items-start justify-between">
-              <p className="font-semibold text-teal">Membro ConectaBC</p>
+              <p className="font-semibold text-teal">Membro AtlasBC</p>
               <BadgeCheck className="size-6 text-teal" />
             </div>
             <p className="mt-2 flex items-end gap-1">
@@ -157,7 +157,7 @@ function Subscription() {
             ["Como funciona a indicação?", "Quem cadastra o negócio com o código de um membro ganha 10% de desconto nas 3 primeiras mensalidades. Se tiver o mês grátis, o desconto vem depois dele."],
             ["Posso cancelar quando quiser?", "Sim. Use “Gerenciar pagamento e cancelamento” para trocar o cartão ou cancelar no portal seguro do Stripe. Não há multa nem fidelidade."],
             ["O que acontece se eu não assinar?", "Você continua entrando na conta, editando seu negócio e gerenciando o pagamento, mas os contatos, o chat e as parcerias ficam bloqueados e seu negócio fica oculto. Nenhum dado é apagado."],
-            ["Onde meu cartão fica guardado?", "No Stripe, um dos maiores processadores de pagamento do mundo. O ConectaBC nunca vê nem armazena os dados do cartão."],
+            ["Onde meu cartão fica guardado?", "No Stripe, um dos maiores processadores de pagamento do mundo. O AtlasBC nunca vê nem armazena os dados do cartão."],
           ].map(([q, a]) => (
             <Faq key={q} q={q} a={a} />
           ))}

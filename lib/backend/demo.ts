@@ -13,10 +13,10 @@ import type { Backend } from "./types";
 import { BackendError } from "./types";
 import type { Business, Membership, Message, Partnership, Session, Subscription } from "../types";
 
-const DB_KEY = "conectabc:demo-db";
-const SESSION_KEY = "conectabc:demo-session";
-const PW_KEY = "conectabc:demo-pw";
-export const DEMO_EVENT = "conectabc:demo-change";
+const DB_KEY = "atlasbc:demo-db";
+const SESSION_KEY = "atlasbc:demo-session";
+const PW_KEY = "atlasbc:demo-pw";
+export const DEMO_EVENT = "atlasbc:demo-change";
 export const DEMO_CODE = "123456";
 
 let memory: DemoDb | null = null;
@@ -299,7 +299,7 @@ export const demoBackend: Backend = {
     const e = email.trim().toLowerCase();
     const u = users().find((x) => x.email === e);
     const pw = passwords()[e] ?? (u && (u.id === DEMO_USER.id || u.id === DEMO_ADMIN.id) ? "demo1234" : undefined);
-    if (!u || pw !== password) throw new BackendError("E-mail ou senha incorretos. Na demo, use voce@demo.conectabc / demo1234.", 401);
+    if (!u || pw !== password) throw new BackendError("E-mail ou senha incorretos. Na demo, use voce@demo.atlasbc / demo1234.", 401);
     setSession(u.id);
   },
   async signUp(email, password, name, referralCode) {
@@ -348,7 +348,7 @@ export const demoBackend: Backend = {
     if (as === "admin") return setSession(DEMO_ADMIN.id);
     if (as === "member") return setSession(DEMO_USER.id);
     const id = "u-novo-" + uid();
-    load().users.push({ id, email: `novo-${id.slice(-4)}@demo.conectabc`, name: "Novo membro (demo)", isAdmin: false });
+    load().users.push({ id, email: `novo-${id.slice(-4)}@demo.atlasbc`, name: "Novo membro (demo)", isAdmin: false });
     save();
     setSession(id);
   },

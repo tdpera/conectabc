@@ -234,7 +234,7 @@ export function Values() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <Reveal>
-        <SectionTitle center eyebrow="Por que ConectaBC" title="Feito para quem tem porta aberta na cidade" body="Menos grupo de WhatsApp perdido, mais parceria que dá resultado." />
+        <SectionTitle center eyebrow="Por que AtlasBC" title="Feito para quem tem porta aberta na cidade" body="Menos grupo de WhatsApp perdido, mais parceria que dá resultado." />
       </Reveal>
       <div
         ref={ref}
@@ -288,7 +288,7 @@ export function Pricing({ loggedIn }: { loggedIn: boolean }) {
             <div className="rounded-[2rem] bg-[#04232b]/90 p-8 backdrop-blur sm:p-10">
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="font-semibold text-aqua">Membro ConectaBC</p>
+                  <p className="font-semibold text-aqua">Membro AtlasBC</p>
                   <p className="mt-2 flex items-end gap-1">
                     <span className="font-display whitespace-nowrap text-5xl font-bold sm:text-6xl">{PRICE_LABEL}</span>
                     <span className="mb-2 text-white/50">/mês</span>
@@ -313,7 +313,7 @@ export function Pricing({ loggedIn }: { loggedIn: boolean }) {
                 </LinkButton>
               </Magnetic>
               <p className="mt-4 text-center text-xs text-white/45">
-                Tem um código de indicação? Ganhe {REFERRAL_PERCENT}% de desconto nas {REFERRAL_MONTHS} primeiras mensalidades. Pagamento processado pelo Stripe: seu cartão nunca passa pelo ConectaBC.
+                Tem um código de indicação? Ganhe {REFERRAL_PERCENT}% de desconto nas {REFERRAL_MONTHS} primeiras mensalidades. Pagamento processado pelo Stripe: seu cartão nunca passa pelo AtlasBC.
               </p>
             </div>
           </div>

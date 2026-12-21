@@ -5,7 +5,7 @@ import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
-  description: "Quais dados o ConectaBC coleta, para quê, com quem compartilha e como você exerce seus direitos pela LGPD.",
+  description: "Quais dados o AtlasBC coleta, para quê, com quem compartilha e como você exerce seus direitos pela LGPD.",
 };
 
 const TOC = [

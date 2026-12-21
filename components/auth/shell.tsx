@@ -21,7 +21,7 @@ export function AuthShell({ title, subtitle, children, footer }: { title: string
           <Link href="/"><Logo light /></Link>
           <motion.blockquote initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4, duration: 1, ease }} className="max-w-md">
             <p className="font-display text-4xl font-bold leading-[1.05]">“A pousada da esquina virou nossa maior fonte de clientes.”</p>
-            <p className="mt-4 text-sm text-white/60">É esse tipo de parceria que o ConectaBC quer facilitar.</p>
+            <p className="mt-4 text-sm text-white/60">É esse tipo de parceria que o AtlasBC quer facilitar.</p>
           </motion.blockquote>
         </div>
       </div>

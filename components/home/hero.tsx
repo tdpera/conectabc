@@ -24,7 +24,7 @@ const IntroScene = dynamic(() => import("./intro-scene"), { ssr: false });
 const SCENE_TIMEOUT = 4500;
 
 const LINES = [["Seu", "próximo"], ["parceiro", "está"], ["aqui", "perto."]];
-const PLAYED = "conectabc:intro-played";
+const PLAYED = "atlasbc:intro-played";
 /** Reserva para navegadores com sessionStorage bloqueado. */
 let playedHere = false;
 
