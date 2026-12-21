@@ -14,7 +14,7 @@ import { useApp } from "@/components/app/providers";
 import { INTRO_DONE } from "@/components/app/header";
 import type { DirectoryEntry } from "@/lib/backend/types";
 import { initialIntro, initialPointer, type IntroState, type PointerState } from "@/lib/intro-state";
-import { usePointerField } from "./intro/pointer";
+import { usePointerField } from "./intro/pointer-input";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
