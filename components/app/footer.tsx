@@ -12,7 +12,7 @@ export function Footer() {
               A rede privada que conecta donos de negócios de Balneário Camboriú. Feito à beira-mar, para quem tem porta aberta na cidade. 🌊
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-4">
             <div className="space-y-2.5">
               <p className="font-semibold text-white">Rede</p>
               <Link href="/explorar" className="block hover:text-white">Explorar o mapa</Link>
@@ -24,6 +24,12 @@ export function Footer() {
               <Link href="/entrar" className="block hover:text-white">Entrar</Link>
               <Link href="/cadastro" className="block hover:text-white">Criar conta</Link>
               <Link href="/painel/meu-negocio" className="block hover:text-white">Cadastrar negócio</Link>
+            </div>
+            <div className="space-y-2.5">
+              <p className="font-semibold text-white">Legal</p>
+              <Link href="/termos" className="block hover:text-white">Termos de Uso</Link>
+              <Link href="/privacidade" className="block hover:text-white">Privacidade</Link>
+              <Link href="/contato" className="block hover:text-white">Contato</Link>
             </div>
             <div className="space-y-2.5">
               <p className="font-semibold text-white">Mapa</p>

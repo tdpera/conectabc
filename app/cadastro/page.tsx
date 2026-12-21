@@ -118,6 +118,11 @@ export default function Page() {
         {err && <p className="rounded-xl bg-coral/10 px-3 py-2 text-sm text-coral-deep" role="alert">{err}</p>}
         <Button type="submit" variant="primary" size="lg" className="w-full" loading={busy === "pw"}>Criar minha conta</Button>
         <p className="text-center text-xs text-ink-faint">Enviaremos um código de 6 dígitos para confirmar seu e-mail.</p>
+        <p className="text-center text-xs leading-relaxed text-ink-faint">
+          Ao criar a conta, com e-mail ou com o Google, você concorda com os{" "}
+          <Link href="/termos" target="_blank" className="font-semibold text-teal hover:underline">Termos de Uso</Link> e a{" "}
+          <Link href="/privacidade" target="_blank" className="font-semibold text-teal hover:underline">Política de Privacidade</Link>.
+        </p>
       </form>
     </AuthShell>
   );
