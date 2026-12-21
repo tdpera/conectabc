@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Co, LegalPage } from "@/components/legal/legal-page";
+import { Co, LegalPage, Provider } from "@/components/legal/legal-page";
 import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function Page() {
       <section>
         <h2 id="controlador">1. Quem cuida dos seus dados</h2>
         <p>
-          O controlador dos dados é <Co v={COMPANY.legalName} />, CNPJ <Co v={COMPANY.cnpj} />, <Co v={COMPANY.address} />. Para qualquer assunto sobre privacidade, inclusive falar com o encarregado de dados (DPO), escreva para <Co v={COMPANY.email} />.
+          O controlador dos dados é <Provider />. Para qualquer assunto sobre privacidade, inclusive falar com o encarregado de dados (DPO), escreva para <Co v={COMPANY.email} />.
         </p>
       </section>
 
@@ -53,7 +53,7 @@ export default function Page() {
         <h2 id="finalidades">3. Para que usamos (e com qual base legal)</h2>
         <ul>
           <li><strong>Prestar o serviço</strong> (mapa, diretório, chat, parcerias, assinatura): execução do contrato com você.</li>
-          <li><strong>Cobrar e emitir nota fiscal:</strong> execução do contrato e cumprimento de obrigação legal.</li>
+          <li><strong>Cobrar e cumprir obrigações fiscais</strong> (recibos, declarações e notas fiscais): execução do contrato e cumprimento de obrigação legal.</li>
           <li><strong>Segurança e prevenção de fraude</strong> (por exemplo, abuso do código de indicação): legítimo interesse.</li>
           <li><strong>Avisos sobre a conta e a assinatura:</strong> execução do contrato.</li>
           <li><strong>Localização do aparelho:</strong> seu consentimento, dado no navegador a cada uso.</li>

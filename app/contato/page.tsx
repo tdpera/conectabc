@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, MessageCircle, ShieldCheck } from "lucide-react";
-import { Co, LegalPage } from "@/components/legal/legal-page";
+import { Co, LegalPage, Provider } from "@/components/legal/legal-page";
 import { COMPANY, formatWhatsapp, isPlaceholder, whatsappHref } from "@/lib/company";
 
 export const metadata: Metadata = {
@@ -39,11 +39,9 @@ export default function Page() {
       </section>
 
       <section>
-        <h2>Dados da empresa</h2>
+        <h2>{COMPANY.kind === "cnpj" ? "Dados da empresa" : "Responsável"}</h2>
         <p>
-          <Co v={COMPANY.legalName} /> · CNPJ <Co v={COMPANY.cnpj} />
-          <br />
-          <Co v={COMPANY.address} />
+          <Provider />.
         </p>
         <p className="flex items-center gap-2 text-sm">
           <ShieldCheck className="size-4 text-teal" />

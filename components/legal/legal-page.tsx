@@ -12,6 +12,19 @@ export function Co({ v }: { v: string }) {
   );
 }
 
+/** "Fulano (pessoa física), Balneário Camboriú – SC" ou "Empresa, CNPJ X, endereço". */
+export function Provider() {
+  return COMPANY.kind === "cnpj" ? (
+    <>
+      <Co v={COMPANY.legalName} />, inscrita no CNPJ <Co v={COMPANY.cnpj} />, com sede em <Co v={COMPANY.address} />
+    </>
+  ) : (
+    <>
+      <Co v={COMPANY.responsible} />, pessoa física, em {COMPANY.city}
+    </>
+  );
+}
+
 export function LegalPage({ eyebrow, title, intro, toc, children }: { eyebrow: string; title: string; intro: ReactNode; toc?: { id: string; label: string }[]; children: ReactNode }) {
   const date = new Date(COMPANY.updatedAt + "T12:00:00Z").toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
   return (
