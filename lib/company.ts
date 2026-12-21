@@ -19,6 +19,8 @@ export const COMPANY = {
   cnpj: "[CNPJ]",
   address: "[ENDEREÇO], Balneário Camboriú – SC",
   email: "[E-MAIL]",
+  /** Instagram oficial (aparece no panfleto). */
+  instagram: "@atlasbc",
   /** Somente dígitos com DDI, ex.: 5547999998888 */
   whatsapp: "[WHATSAPP]",
   /** Data da última atualização dos documentos legais (AAAA-MM-DD). */

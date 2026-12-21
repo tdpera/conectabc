@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
-import { BookOpen, CheckCircle2, Circle, Download, Handshake, MessagesSquare, RefreshCw, Rocket, Search, Shield, Store, TrendingUp, UserPlus, Users } from "lucide-react";
+import { BookOpen, Printer, CheckCircle2, Circle, Download, Handshake, MessagesSquare, RefreshCw, Rocket, Search, Shield, Store, TrendingUp, UserPlus, Users } from "lucide-react";
 import { RequireMember } from "@/components/app/require";
 import { backend } from "@/lib/backend";
 import type { AdminRow, AdminStats, SubscriptionStatus } from "@/lib/types";
@@ -97,6 +97,9 @@ function Admin() {
         <button onClick={() => load()} disabled={busy} className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold hover:bg-surface-2 disabled:opacity-60">
           <RefreshCw className={`size-4 ${busy ? "animate-spin" : ""}`} /> Atualizar
         </button>
+        <Link href="/admin/divulgar" className="flex items-center gap-2 rounded-full bg-coral px-4 py-2 text-sm font-semibold text-white hover:bg-coral-deep">
+          <Printer className="size-4" /> Material de divulgação
+        </Link>
         <Link href="/admin/stripe-guia" className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold hover:bg-surface-2">
           <BookOpen className="size-4" /> Guia de configuração do Stripe
         </Link>

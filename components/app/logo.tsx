@@ -1,15 +1,16 @@
 import { clsx } from "clsx";
 
-export function LogoMark({ className }: { className?: string }) {
+/** `gid`: id do gradiente. Use um próprio quando outra cópia do logo pode estar oculta (ex.: impressão). */
+export function LogoMark({ className, gid = "lg-a" }: { className?: string; gid?: string }) {
   return (
     <svg viewBox="0 0 40 40" className={clsx("shrink-0", className)} aria-hidden>
       <defs>
-        <linearGradient id="lg-a" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#3fd0c9" />
           <stop offset="1" stopColor="#0b4f5c" />
         </linearGradient>
       </defs>
-      <rect width="40" height="40" rx="12" fill="url(#lg-a)" />
+      <rect width="40" height="40" rx="12" fill={`url(#${gid})`} />
       <path d="M8 25c3.5-3 6.5-3 10 0s6.5 3 10 0 3.5-2 4-2" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
       <path d="M8 31c3.5-3 6.5-3 10 0s6.5 3 10 0" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="2.2" strokeLinecap="round" />
       <circle cx="14" cy="13" r="3.2" fill="#fff" />
