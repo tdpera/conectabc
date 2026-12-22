@@ -67,6 +67,8 @@ describe("direito de acesso", () => {
     expect(subscriptionEntitles(sub("active", { currency: "usd" }), after)).toBe(false);
     expect(subscriptionEntitles(sub("trialing", { trialEnd: "2027-02-10T00:00:00Z" }), after)).toBe(true);
     expect(subscriptionEntitles(sub("trialing", { trialEnd: "2027-01-10T00:00:00Z" }), after)).toBe(false);
-    for (const s of ["past_due", "unpaid", "canceled", "paused", "incomplete"]) expect(subscriptionEntitles(sub(s), after)).toBe(false);
+    // past_due mantém o acesso enquanto o Stripe tenta cobrar de novo
+    expect(subscriptionEntitles(sub("past_due"), after)).toBe(true);
+    for (const s of ["unpaid", "canceled", "paused", "incomplete", "incomplete_expired"]) expect(subscriptionEntitles(sub(s), after)).toBe(false);
   });
 });

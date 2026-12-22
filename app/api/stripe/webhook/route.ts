@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { forgetEntitlement, subscriptionFromStripe, upsertSubscription } from "@/lib/server/entitlement";
 import { getStripe } from "@/lib/server/stripe";
+import { shouldStoreSubscription } from "@/lib/billing";
 import { adminClient } from "@/lib/server/supabase";
 
 export const dynamic = "force-dynamic";
@@ -52,6 +53,14 @@ export async function POST(req: Request) {
         userId = data?.user_id;
       }
       if (userId) {
+        // Evento atrasado de uma assinatura antiga não pode apagar a assinatura atual.
+        const { data: current } = await db.from("subscriptions").select("stripe_subscription_id").eq("user_id", userId).maybeSingle();
+        const storedId = current?.stripe_subscription_id as string | undefined;
+        if (storedId && storedId !== s.id) {
+          const stored = await stripe.subscriptions.retrieve(storedId).catch(() => null);
+          if (stored && !shouldStoreSubscription({ id: stored.id, created: stored.created }, { id: s.id, created: s.created }))
+            return NextResponse.json({ received: true, stale: true });
+        }
         const price = s.items.data[0]?.price;
         await upsertSubscription(subscriptionFromStripe(userId, s), {
           customerId: String(s.customer), subscriptionId: s.id, priceId: price?.id, interval: price?.recurring?.interval,

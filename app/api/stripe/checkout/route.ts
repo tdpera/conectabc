@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkoutTrialEnd } from "@/lib/plan";
+import { canStartCheckout } from "@/lib/billing";
 import { serverCtx } from "@/lib/server/ctx";
 import { getStripe, referralCoupon, siteUrl } from "@/lib/server/stripe";
 import { adminClient } from "@/lib/server/supabase";
@@ -20,12 +21,16 @@ export async function POST(req: Request) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const db = adminClient() as any;
   const { data: row } = await db.from("subscriptions").select("*").eq("user_id", ctx.userId).maybeSingle();
-  if (row && ["active", "trialing", "past_due"].includes(row.status))
+  if (!canStartCheckout(row))
     return NextResponse.json({ error: "Você já tem uma assinatura. Use o botão de gerenciar pagamento." }, { status: 409 });
 
   let customer = row?.stripe_customer_id as string | undefined;
   if (!customer) {
-    const c = await stripe.customers.create({ email: ctx.email ?? undefined, metadata: { user_id: ctx.userId } });
+    // Chave de idempotência: dois cliques seguidos não criam dois clientes no Stripe.
+    const c = await stripe.customers.create(
+      { email: ctx.email ?? undefined, metadata: { user_id: ctx.userId } },
+      { idempotencyKey: `customer-${ctx.userId}` },
+    );
     customer = c.id;
     await db.from("subscriptions").upsert({ user_id: ctx.userId, stripe_customer_id: customer, status: "incomplete" }, { onConflict: "user_id" });
   }

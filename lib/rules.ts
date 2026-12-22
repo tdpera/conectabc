@@ -73,7 +73,9 @@ export function parseOrThrow<T>(schema: z.ZodType<T>, v: unknown): T {
 export function subscriptionEntitles(sub: Pick<Subscription, "status" | "trialEnd" | "amount" | "currency"> | null, now = new Date()): boolean {
   if (!sub) return false;
   if (sub.amount !== PRICE_CENTS || sub.currency.toLowerCase() !== "brl") return false;
-  if (sub.status === "active") return true;
+  // past_due: o Stripe ainda está tentando cobrar (Smart Retries). O acesso só cai
+  // quando a assinatura vira unpaid ou canceled.
+  if (sub.status === "active" || sub.status === "past_due") return true;
   // cartão cadastrado durante o mês grátis: a cobrança vem no fim do teste
   return sub.status === "trialing" && !!sub.trialEnd && new Date(sub.trialEnd) > now;
 }
