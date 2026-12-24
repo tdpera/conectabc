@@ -1,26 +1,40 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/app/footer";
-import { COMPANY, isPlaceholder } from "@/lib/company";
+import { COMPANY, isPlaceholder, publicEmail } from "@/lib/company";
 
-/** Valor da empresa: destaca em coral enquanto ainda é um campo a preencher. */
-export function Co({ v }: { v: string }) {
-  return isPlaceholder(v) ? (
-    <mark className="rounded bg-coral/15 px-1 font-semibold text-coral-deep">{v}</mark>
+/** Valor da empresa. Campo ainda não preenchido ([…]) nunca aparece ao público: usa o fallback. */
+export function Co({ v, fallback = "" }: { v: string; fallback?: ReactNode }) {
+  return isPlaceholder(v) ? <>{fallback}</> : <>{v}</>;
+}
+
+/** "escreva para contato@…" ou, sem e-mail preenchido, "fale com a gente pela página de contato". */
+export function WriteTo() {
+  const email = publicEmail();
+  return email ? (
+    <>
+      escreva para <a href={`mailto:${email}`}>{email}</a>
+    </>
   ) : (
-    <>{v}</>
+    <>
+      fale com a gente pela <Link href="/contato">página de contato</Link>
+    </>
   );
 }
 
 /** "Fulano (pessoa física), Balneário Camboriú – SC" ou "Empresa, CNPJ X, endereço". */
 export function Provider() {
+  const filled = COMPANY.kind === "cnpj" ? !isPlaceholder(COMPANY.legalName) : !isPlaceholder(COMPANY.responsible);
+  if (!filled) return <>{COMPANY.brand}, em {COMPANY.city}</>;
   return COMPANY.kind === "cnpj" ? (
     <>
-      <Co v={COMPANY.legalName} />, inscrita no CNPJ <Co v={COMPANY.cnpj} />, com sede em <Co v={COMPANY.address} />
+      {COMPANY.legalName}
+      {isPlaceholder(COMPANY.cnpj) ? "" : `, inscrita no CNPJ ${COMPANY.cnpj}`}
+      {isPlaceholder(COMPANY.address) ? `, em ${COMPANY.city}` : `, com sede em ${COMPANY.address}`}
     </>
   ) : (
     <>
-      <Co v={COMPANY.responsible} />, pessoa física, em {COMPANY.city}
+      {COMPANY.responsible}, pessoa física, em {COMPANY.city}
     </>
   );
 }

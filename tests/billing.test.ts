@@ -28,3 +28,16 @@ describe("webhook fora de ordem", () => {
     expect(shouldStoreSubscription({ id: "sub_new", created: 200 }, { id: "sub_old", created: 100 })).toBe(false);
   });
 });
+
+import { checkoutOpenFor } from "@/lib/billing";
+describe("checkout por modo do Stripe", () => {
+  it("live: aberto para todos", () => {
+    expect(checkoutOpenFor("live", false)).toBe(true);
+    expect(checkoutOpenFor("live", true)).toBe(true);
+  });
+  it("teste (sandbox): só administradores", () => {
+    expect(checkoutOpenFor("test", true)).toBe(true);
+    expect(checkoutOpenFor("test", false)).toBe(false);
+  });
+  it("sem chave: fechado", () => expect(checkoutOpenFor("unset", true)).toBe(false));
+});

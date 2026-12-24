@@ -14,6 +14,7 @@ import type {
 } from "./types";
 import type { DirectoryResult, PartnershipsResult, DirectoryEntry } from "./backend/types";
 import { PARTNERSHIP_TYPES } from "./categories";
+import { preview, type NotifyEvent } from "./notifications";
 
 export const DIRECTORY_LIMIT = 5000;
 
@@ -59,6 +60,17 @@ export interface Ctx {
   /** Verifica (ao vivo, no servidor) se o dono tem acesso à rede. */
   isEntitled(userId: string): Promise<boolean>;
   onMembership?(userId: string): void;
+  /** Notifica o destinatário (e-mail). Opcional; nunca pode atrapalhar a ação principal. */
+  notify?(event: NotifyEvent): Promise<void>;
+}
+
+async function safeNotify(ctx: Ctx, event: NotifyEvent) {
+  if (!ctx.notify) return;
+  try {
+    await ctx.notify(event);
+  } catch (e) {
+    console.error("[notify]", e);
+  }
 }
 
 async function requireUser(ctx: Ctx): Promise<string> {
@@ -169,9 +181,15 @@ export async function thread(ctx: Ctx, otherBusinessId: string): Promise<Message
 export async function sendMessage(ctx: Ctx, otherBusinessId: string, body: unknown): Promise<Message> {
   const text = parseOrThrow(messageSchema, body);
   const { uid, mine, other } = await counterpart(ctx, otherBusinessId);
-  return ctx.repo.insertMessage({
+  // Um e-mail por conversa até ser lida: só avisa se ainda não há mensagem nossa não lida.
+  const pendingUnread = ctx.notify
+    ? (await ctx.repo.listThread(other.ownerId, other.id, mine.id)).some((m) => m.senderBusinessId === mine.id && !m.readAt)
+    : true;
+  const msg = await ctx.repo.insertMessage({
     senderId: uid, recipientId: other.ownerId, senderBusinessId: mine.id, recipientBusinessId: other.id, body: text,
   });
+  if (!pendingUnread) await safeNotify(ctx, { kind: "message", recipientId: other.ownerId, fromBusiness: { id: mine.id, name: mine.name }, preview: preview(text) });
+  return msg;
 }
 
 export async function partnerships(ctx: Ctx): Promise<PartnershipsResult> {
@@ -200,10 +218,12 @@ export async function propose(ctx: Ctx, otherBusinessId: string, type: unknown, 
   const text = parseOrThrow(introSchema, intro);
   const { uid, mine, other } = await counterpart(ctx, otherBusinessId);
   assertCanPropose(await ctx.repo.listPartnershipsBetween(mine.id, other.id), mine, other);
-  return ctx.repo.insertPartnership({
+  const p = await ctx.repo.insertPartnership({
     requesterId: uid, recipientId: other.ownerId, requesterBusinessId: mine.id, recipientBusinessId: other.id,
     type: type as PartnershipType, intro: text,
   });
+  await safeNotify(ctx, { kind: "proposal", recipientId: other.ownerId, fromBusiness: { id: mine.id, name: mine.name }, type: p.type });
+  return p;
 }
 
 export async function respond(ctx: Ctx, id: string, accept: boolean): Promise<Partnership> {
@@ -212,6 +232,10 @@ export async function respond(ctx: Ctx, id: string, accept: boolean): Promise<Pa
   assertCanRespond(p ?? undefined, uid);
   const r = await ctx.repo.transitionPartnership(id, accept ? "accepted" : "declined", ctx.now.toISOString());
   if (!r) throw new RuleError("Esta proposta já foi respondida.", 409);
+  if (accept) {
+    const mine = await ctx.repo.getBusiness(r.recipientBusinessId);
+    if (mine) await safeNotify(ctx, { kind: "accepted", recipientId: r.requesterId, fromBusiness: { id: mine.id, name: mine.name }, type: r.type });
+  }
   return r;
 }
 

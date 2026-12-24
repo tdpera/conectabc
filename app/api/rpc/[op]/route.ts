@@ -4,6 +4,8 @@ import { RuleError } from "@/lib/rules";
 import { serverConfigured } from "@/lib/server/supabase";
 import { serverCtx } from "@/lib/server/ctx";
 import { getStripe, stripeMode, siteUrl } from "@/lib/server/stripe";
+import { notificationsEnabled } from "@/lib/server/notify";
+import { missingCompanyFields } from "@/lib/company";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +15,8 @@ const OPS: Record<string, (ctx: Awaited<ReturnType<typeof serverCtx>>, b: Body, 
   async session(ctx) {
     // a oferta é só informativa: se falhar, a sessão continua
     const offer = await core.offer(ctx).catch(() => null);
-    if (!ctx.userId) return { user: null, business: null, subscription: null, entitled: false, membership: null, referrals: 0, pendingCode: null, offer };
+    const paymentsLive = stripeMode() === "live";
+    if (!ctx.userId) return { user: null, business: null, subscription: null, entitled: false, membership: null, referrals: 0, pendingCode: null, offer, paymentsLive };
     const [business, subscription, entitled, membership] = await Promise.all([
       ctx.repo.getBusinessByOwner(ctx.userId),
       ctx.repo.getSubscription(ctx.userId),
@@ -24,7 +27,7 @@ const OPS: Record<string, (ctx: Awaited<ReturnType<typeof serverCtx>>, b: Body, 
       user: { id: ctx.userId, email: ctx.email ?? "", name: ctx.name ?? ctx.email?.split("@")[0] ?? "", isAdmin: ctx.isAdmin },
       business, subscription, entitled, membership,
       referrals: membership ? await ctx.repo.countReferrals(membership.referralCode) : 0,
-      pendingCode: ctx.pendingCode, offer,
+      pendingCode: ctx.pendingCode, offer, paymentsLive,
     };
   },
   directory: (ctx) => core.directory(ctx),
@@ -52,8 +55,17 @@ const OPS: Record<string, (ctx: Awaited<ReturnType<typeof serverCtx>>, b: Body, 
       { key: "STRIPE_SECRET_KEY", label: "Chave secreta do Stripe", ok: !!stripe },
       { key: "STRIPE_WEBHOOK_SECRET", label: "Segredo do webhook", ok: !!process.env.STRIPE_WEBHOOK_SECRET },
       { key: "STRIPE_PRICE_ID", label: "Preço R$ 49,99/mês (BRL)", ok: priceOk },
-      { key: "NEXT_PUBLIC_SITE_URL", label: "URL pública do site", ok: !!process.env.NEXT_PUBLIC_SITE_URL, detail: siteUrl(req) },
+      { key: "NEXT_PUBLIC_SITE_URL", label: "URL pública do site (domínio final)", ok: /^https:\/\/(www\.)?atlasbc\.com\.br\/?$/.test(process.env.NEXT_PUBLIC_SITE_URL ?? ""), detail: siteUrl(req) },
       { key: "SUPABASE", label: "Banco de dados Supabase", ok: true },
+      {
+        key: "PAGAMENTOS", label: "Pagamento aberto aos membros (Stripe live)", ok: stripeMode() === "live",
+        detail: stripeMode() === "test" ? "Modo teste: só administradores veem o botão de assinar" : stripeMode() === "live" ? "Chaves live" : "Sem chave do Stripe",
+      },
+      { key: "RESEND_API_KEY", label: "Notificações por e-mail (Resend)", ok: notificationsEnabled(), detail: notificationsEnabled() ? `Teto: ${process.env.NOTIFY_DAILY_CAP ?? 50}/dia` : "Sem RESEND_API_KEY: notificações desligadas" },
+      (() => {
+        const miss = missingCompanyFields();
+        return { key: "EMPRESA", label: "Seus dados nos Termos, Privacidade e Contato", ok: miss.length === 0, detail: miss.length ? `Falta: ${miss.join(", ")} (lib/company.ts)` : "Completo" };
+      })(),
     ], stripeMode());
   },
 };

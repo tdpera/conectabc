@@ -119,6 +119,8 @@ export interface Session {
   /** Código digitado no cadastro da conta, ainda não usado. */
   pendingCode: string | null;
   offer: Offer | null;
+  /** Pagamento pelo cartão aberto aos membros (chaves live do Stripe). Ausente = aberto. */
+  paymentsLive?: boolean;
 }
 
 export interface Conversation {

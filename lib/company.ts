@@ -42,3 +42,20 @@ export function formatWhatsapp(n: string) {
   return m ? `(${m[1]}) ${m[2]}-${m[3]}` : n;
 }
 
+
+/** Campos da empresa ainda não preenchidos (para o aviso no /admin). */
+export function missingCompanyFields(): string[] {
+  const out: string[] = [];
+  if (COMPANY.kind === "cpf" && isPlaceholder(COMPANY.responsible)) out.push("nome do responsável");
+  if (COMPANY.kind === "cnpj") {
+    if (isPlaceholder(COMPANY.legalName)) out.push("razão social");
+    if (isPlaceholder(COMPANY.cnpj)) out.push("CNPJ");
+    if (isPlaceholder(COMPANY.address)) out.push("endereço");
+  }
+  if (isPlaceholder(COMPANY.email)) out.push("e-mail de contato");
+  if (isPlaceholder(COMPANY.whatsapp)) out.push("WhatsApp");
+  return out;
+}
+
+/** E-mail público, ou null enquanto não foi preenchido. */
+export const publicEmail = (): string | null => (isPlaceholder(COMPANY.email) ? null : COMPANY.email);

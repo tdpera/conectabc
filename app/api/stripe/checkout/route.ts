@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { checkoutTrialEnd } from "@/lib/plan";
-import { canStartCheckout } from "@/lib/billing";
+import { canStartCheckout, checkoutOpenFor } from "@/lib/billing";
 import { serverCtx } from "@/lib/server/ctx";
-import { getStripe, referralCoupon, siteUrl } from "@/lib/server/stripe";
+import { getStripe, referralCoupon, siteUrl, stripeMode } from "@/lib/server/stripe";
 import { adminClient } from "@/lib/server/supabase";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +13,8 @@ export async function POST(req: Request) {
   if (!stripe || !price) return NextResponse.json({ error: "Pagamentos ainda não configurados." }, { status: 503 });
   const ctx = await serverCtx();
   if (!ctx.userId) return NextResponse.json({ error: "Entre na sua conta." }, { status: 401 });
+  if (!checkoutOpenFor(stripeMode(), ctx.isAdmin))
+    return NextResponse.json({ error: "A assinatura pelo cartão abre em breve. Seu mês grátis já está ativo." }, { status: 403 });
 
   const member = await ctx.repo.getMembership(ctx.userId);
   if (!member) return NextResponse.json({ error: "Cadastre seu negócio antes de assinar." }, { status: 409 });

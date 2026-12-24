@@ -4,6 +4,7 @@ import { supabaseRepo } from "./repo";
 import { forgetEntitlement, isEntitled } from "./entitlement";
 import { normalizeCode } from "../plan";
 import { adminClient, userClient } from "./supabase";
+import { notificationsEnabled, sendNotification } from "./notify";
 
 export async function currentUser() {
   const sb = await userClient();
@@ -26,6 +27,7 @@ export async function serverCtx(): Promise<Ctx & { email: string | null; name: s
     now: new Date(),
     isEntitled: (id) => isEntitled(id),
     onMembership: forgetEntitlement,
+    ...(notificationsEnabled() ? { notify: sendNotification } : {}),
     pendingCode: normalizeCode(user?.user_metadata?.referral_code),
     email: user?.email ?? null,
     name: (user?.user_metadata?.name as string) ?? null,

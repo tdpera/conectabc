@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Co, LegalPage, Provider } from "@/components/legal/legal-page";
+import { Co, LegalPage, Provider, WriteTo } from "@/components/legal/legal-page";
 import { COMPANY } from "@/lib/company";
 import { FOUNDER_LIMIT, PRICE_LABEL, REFERRAL_MONTHS, REFERRAL_PERCENT, REFERRAL_PRICE_LABEL } from "@/lib/plan";
 
@@ -40,8 +40,7 @@ export default function Page() {
       <section>
         <h2 id="quem-somos">1. Quem somos</h2>
         <p>
-          O {COMPANY.brand} é oferecido por <Provider />. Contato:{" "}
-          <Co v={COMPANY.email} />.
+          O {COMPANY.brand} é oferecido por <Provider />. Para falar com a gente, <WriteTo />.
         </p>
       </section>
 

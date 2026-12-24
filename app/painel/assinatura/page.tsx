@@ -45,6 +45,10 @@ function Subscription() {
   const status: SubscriptionStatus = sub?.status ?? "none";
   const info = STATUS_INFO[status];
   const managed = ["active", "trialing", "past_due", "unpaid", "paused"].includes(status);
+  // Chaves de teste do Stripe: só administradores testam o checkout; membros veem um aviso.
+  const isAdmin = !!session?.user?.isAdmin;
+  const paymentsOpen = session?.paymentsLive !== false || isAdmin;
+  const testMode = session?.paymentsLive === false && isAdmin;
   const off = !!m?.referredCode && (status === "none" || status === "incomplete");
   const price = off ? REFERRAL_PRICE_LABEL : PRICE_LABEL;
 
@@ -113,8 +117,14 @@ function Subscription() {
               <Button size="lg" variant="brand" className="w-full" loading={busy} icon={<CreditCard className="size-5" />} onClick={() => go(() => backend.openPortal())}>
                 Gerenciar pagamento e cancelamento
               </Button>
+            ) : !paymentsOpen ? (
+              <div className="rounded-2xl border border-teal/20 bg-aqua/10 p-4 text-sm text-ink">
+                <p className="font-semibold">A assinatura pelo cartão abre em breve.</p>
+                <p className="mt-1 text-ink-soft">{free ? "Seu mês grátis já está ativo, com acesso completo. Avisaremos antes do fim dele para você cadastrar o cartão." : "Estamos finalizando o pagamento online. Fale com a gente pela página de contato se precisar."}</p>
+              </div>
             ) : (
               <>
+                {testMode && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200">Modo teste do Stripe (só administradores veem este botão). Use o cartão 4242 4242 4242 4242.</p>}
                 <Button size="lg" variant="primary" className="w-full" loading={busy} icon={<CreditCard className="size-5" />} onClick={() => go(() => backend.startCheckout())}>
                   {trialEnd ? "Cadastrar cartão" : `Assinar por ${price}/mês`}
                 </Button>

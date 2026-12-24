@@ -194,16 +194,19 @@ function Admin() {
 
       <motion.section initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.34, duration: 0.8, ease }} className="card mt-6 rounded-3xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-xl font-bold">Configuração do Stripe</h2>
+          <div>
+            <h2 className="font-display text-xl font-bold">Pronto para lançar</h2>
+            {s && <p className="text-sm text-ink-faint">{s.config.filter((c) => c.ok).length} de {s.config.length} itens prontos · o que falta está com círculo coral</p>}
+          </div>
           {s && <Pill tone={s.mode === "live" ? "success" : s.mode === "test" ? "info" : "warn"}>{s.mode === "live" ? "Modo produção" : s.mode === "test" ? "Modo teste" : "Não configurado"}</Pill>}
         </div>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {(s?.config ?? []).map((c) => (
             <li key={c.key} className="flex items-start gap-3 rounded-2xl bg-surface-2 p-3">
-              {c.ok ? <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-teal" /> : <Circle className="mt-0.5 size-5 shrink-0 text-ink-faint" />}
+              {c.ok ? <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-teal" /> : <Circle className="mt-0.5 size-5 shrink-0 text-coral" />}
               <div className="min-w-0">
                 <p className="text-sm font-semibold">{c.label}</p>
-                <p className="truncate font-mono text-[11px] text-ink-faint">{c.detail ?? c.key}</p>
+                <p className="break-words text-[11px] text-ink-faint">{c.detail ?? c.key}</p>
               </div>
             </li>
           ))}

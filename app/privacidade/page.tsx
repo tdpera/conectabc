@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Co, LegalPage, Provider } from "@/components/legal/legal-page";
+import { LegalPage, Provider, WriteTo } from "@/components/legal/legal-page";
 import { COMPANY } from "@/lib/company";
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function Page() {
       <section>
         <h2 id="controlador">1. Quem cuida dos seus dados</h2>
         <p>
-          O controlador dos dados é <Provider />. Para qualquer assunto sobre privacidade, inclusive falar com o encarregado de dados (DPO), escreva para <Co v={COMPANY.email} />.
+          O controlador dos dados é <Provider />. Para qualquer assunto sobre privacidade, inclusive falar com o encarregado de dados (DPO), <WriteTo />.
         </p>
       </section>
 
@@ -112,7 +112,7 @@ export default function Page() {
           <li>revogação de um consentimento.</li>
         </ul>
         <p>
-          Peça por <Co v={COMPANY.email} /> ou pela página de <Link href="/contato">contato</Link>. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
+          Para pedir, <WriteTo />. Respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
         </p>
       </section>
 

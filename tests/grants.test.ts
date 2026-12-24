@@ -27,7 +27,7 @@ async function as(role: string, sql: string, user = "") {
 beforeAll(async () => {
   db = new PGlite();
   await db.exec(STUB);
-  for (const f of ["0001_schema", "0002_rls", "0003_functions", "0004_grants"]) {
+  for (const f of ["0001_schema", "0002_rls", "0003_functions", "0004_grants", "0005_memberships", "0006_notifications"]) {
     const sql = readFileSync(path.join(__dirname, `../supabase/migrations/${f}.sql`), "utf8");
     await db.exec(sql.replace(/create extension[^;]+;/i, ""));
   }
@@ -48,5 +48,11 @@ describe("permissões em projeto novo", () => {
   });
   it("o visitante anônimo não acessa nada", async () => {
     await expect(as("anon", "select * from public.businesses")).rejects.toThrow(/permission denied/);
+  });
+  it("registro de notificações: só o servidor", async () => {
+    await as("service_role", `insert into public.notification_log (recipient_id, kind) values ('${A}', 'message')`);
+    expect((await as("service_role", "select count(*)::int as n from public.notification_log")).rows[0]).toEqual({ n: 1 });
+    await expect(as("authenticated", "select * from public.notification_log")).rejects.toThrow(/permission denied/);
+    await expect(as("anon", `insert into public.notification_log (recipient_id, kind) values ('${A}', 'message')`)).rejects.toThrow(/permission denied/);
   });
 });

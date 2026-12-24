@@ -27,6 +27,12 @@ Sem chaves configuradas, o app sobe em **modo demonstração**: 40 negócios fic
 3. Defina o admin: `update public.profiles set is_admin = true where email = 'voce@exemplo.com';`
 4. Preencha `.env` a partir de `.env.example` e siga `/admin/stripe-guia` (preço mensal R$ 49,99 BRL, webhook em `/api/stripe/webhook`).
 
+### Notificações por e-mail
+Mensagens novas (uma por conversa até ser lida), propostas de parceria e propostas aceitas geram e-mail para o membro. Para ligar: rode `supabase/migrations/0006_notifications.sql` e defina `RESEND_API_KEY` na Vercel (veja `.env.example`). O teto diário (`NOTIFY_DAILY_CAP`, padrão 50) protege o limite do plano grátis, que é compartilhado com os códigos de cadastro.
+
+### Pagamentos em modo teste
+Com chaves de teste do Stripe (`sk_test_`), só administradores veem o botão de assinar; os membros veem "a assinatura abre em breve". Ao trocar para as chaves live, o pagamento abre para todos.
+
 ## Arquitetura
 
 - `lib/core.ts`: todas as regras (diretório, mensagens, parcerias, admin), escritas uma vez e executadas no servidor (`app/api/rpc/[op]`, com service role) e na demo (`lib/backend/demo.ts`).

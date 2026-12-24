@@ -26,3 +26,11 @@ export function shouldStoreSubscription(
   if (!stored || stored.id === incoming.id) return true;
   return incoming.created >= stored.created;
 }
+
+/**
+ * Checkout aberto para quem? Com as chaves de teste do Stripe (sandbox), um cartão real
+ * seria recusado: só administradores testam. Com as chaves live, abre para todos.
+ */
+export function checkoutOpenFor(mode: "test" | "live" | "unset", isAdmin: boolean): boolean {
+  return mode === "live" || (mode === "test" && isAdmin);
+}
