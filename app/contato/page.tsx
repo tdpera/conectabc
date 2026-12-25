@@ -45,7 +45,7 @@ export default function Page() {
       <section>
         <h2>Antes de escrever</h2>
         <ul>
-          <li><strong>Cancelar ou trocar o cartão:</strong> em <Link href="/painel/assinatura">Assinatura → Gerenciar pagamento e cancelamento</Link>, sem precisar falar com ninguém.</li>
+          <li><strong>Cancelar ou trocar a forma de pagamento:</strong> em <Link href="/painel/assinatura">Assinatura → Gerenciar pagamento e cancelamento</Link>, sem precisar falar com ninguém.</li>
           <li><strong>Corrigir dados do seu negócio ou o ponto no mapa:</strong> em <Link href="/painel/meu-negocio">Meu negócio</Link>.</li>
           <li><strong>Esqueceu a senha:</strong> use <Link href="/recuperar-senha">recuperar senha</Link>.</li>
         </ul>

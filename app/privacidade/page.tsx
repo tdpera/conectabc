@@ -42,7 +42,7 @@ export default function Page() {
           <li><strong>Conta:</strong> nome, e-mail e senha (guardada de forma criptografada). Se você entrar com o Google, recebemos seu nome e e-mail da conta Google.</li>
           <li><strong>Perfil do negócio:</strong> nome, categoria, descrição, endereço, bairro, horário, telefone, WhatsApp, Instagram, site, imagem de capa, o que você procura em parceiros, o benefício que oferece e o ponto no mapa.</li>
           <li><strong>Uso da rede:</strong> mensagens trocadas no chat, propostas de parceria e suas respostas, código de indicação usado e datas de cada ação.</li>
-          <li><strong>Assinatura:</strong> situação da assinatura, datas e valores. Os dados do cartão ficam só com o Stripe; nós nunca os recebemos.</li>
+          <li><strong>Assinatura:</strong> situação da assinatura, datas e valores. Os dados do cartão ou da autorização do Pix ficam só com o Stripe e o seu banco; nós nunca os recebemos.</li>
           <li><strong>Localização:</strong> só quando você toca em “Perto de mim” ou “Minha localização”, e só com a sua permissão no navegador. Ela é usada no próprio aparelho para ordenar o mapa ou posicionar o pin, e não é guardada. O que fica salvo é apenas o ponto que você escolher para o seu negócio.</li>
           <li><strong>Dados técnicos:</strong> endereço IP, navegador e registros de acesso que os nossos provedores de hospedagem geram automaticamente para segurança e funcionamento.</li>
         </ul>

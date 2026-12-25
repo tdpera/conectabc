@@ -102,7 +102,7 @@ function Subscription() {
               <Pill tone={free && !managed ? "success" : info.tone}>{free && !managed ? "Mês grátis" : info.label}</Pill>
             </motion.span>
           </div>
-          <p className="mt-4 text-ink-soft">{free && !managed ? "Você tem acesso completo durante o mês grátis. Cadastre um cartão quando quiser para continuar depois, sem interrupção." : m?.freeUntil && status === "none" ? "Seu mês grátis terminou. Assine para reaparecer no mapa e voltar a conversar." : info.body}</p>
+          <p className="mt-4 text-ink-soft">{free && !managed ? "Você tem acesso completo durante o mês grátis. Cadastre um cartão ou o Pix Automático quando quiser para continuar depois, sem interrupção." : m?.freeUntil && status === "none" ? "Seu mês grátis terminou. Assine para reaparecer no mapa e voltar a conversar." : info.body}</p>
 
           {sub && (sub.trialEnd || sub.currentPeriodEnd) && (
             <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
@@ -119,20 +119,20 @@ function Subscription() {
               </Button>
             ) : !paymentsOpen ? (
               <div className="rounded-2xl border border-teal/20 bg-aqua/10 p-4 text-sm text-ink">
-                <p className="font-semibold">A assinatura pelo cartão abre em breve.</p>
-                <p className="mt-1 text-ink-soft">{free ? "Seu mês grátis já está ativo, com acesso completo. Avisaremos antes do fim dele para você cadastrar o cartão." : "Estamos finalizando o pagamento online. Fale com a gente pela página de contato se precisar."}</p>
+                <p className="font-semibold">O pagamento da assinatura abre em breve.</p>
+                <p className="mt-1 text-ink-soft">{free ? "Seu mês grátis já está ativo, com acesso completo. Avisaremos antes do fim dele para você cadastrar o cartão ou o Pix Automático." : "Estamos finalizando o pagamento online. Fale com a gente pela página de contato se precisar."}</p>
               </div>
             ) : (
               <>
                 {testMode && <p className="rounded-xl bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-200">Modo teste do Stripe (só administradores veem este botão). Use o cartão 4242 4242 4242 4242.</p>}
                 <Button size="lg" variant="primary" className="w-full" loading={busy} icon={<CreditCard className="size-5" />} onClick={() => go(() => backend.startCheckout())}>
-                  {trialEnd ? "Cadastrar cartão" : `Assinar por ${price}/mês`}
+                  {trialEnd ? "Cadastrar cartão ou Pix" : `Assinar por ${price}/mês`}
                 </Button>
                 {trialEnd && <p className="text-center text-xs text-ink-faint">Primeira cobrança em {trialEnd.toLocaleDateString("pt-BR")}. Nada é cobrado antes.</p>}
               </>
             )}
             <p className="flex items-center justify-center gap-1.5 text-xs text-ink-faint">
-              <Lock className="size-3.5" /> Pagamento seguro processado pelo Stripe. Seu cartão nunca passa pelo AtlasBC.
+              <Lock className="size-3.5" /> Cartão ou Pix Automático, processados pelo Stripe. Seus dados de pagamento nunca passam pelo AtlasBC.
             </p>
           </div>
         </motion.section>
@@ -163,11 +163,11 @@ function Subscription() {
         <h2 className="font-display mb-4 text-2xl font-bold">Perguntas frequentes</h2>
         <div className="space-y-2">
           {[
-            ["Quando sou cobrado?", "Os 100 primeiros negócios ganham um mês grátis, sem cartão. Quem cadastra o cartão durante esse mês só paga quando ele termina. Nos outros casos, a cobrança começa ao assinar e é mensal."],
+            ["Quando sou cobrado?", "Os 100 primeiros negócios ganham um mês grátis, sem cartão. Quem cadastra o cartão ou o Pix Automático durante esse mês só paga quando ele termina. Nos outros casos, a cobrança começa ao assinar e é mensal."],
             ["Como funciona a indicação?", "Quem cadastra o negócio com o código de um membro ganha 10% de desconto nas 3 primeiras mensalidades. Se tiver o mês grátis, o desconto vem depois dele."],
-            ["Posso cancelar quando quiser?", "Sim. Use “Gerenciar pagamento e cancelamento” para trocar o cartão ou cancelar no portal seguro do Stripe. Não há multa nem fidelidade."],
+            ["Posso cancelar quando quiser?", "Sim. Use “Gerenciar pagamento e cancelamento” para trocar a forma de pagamento ou cancelar no portal seguro do Stripe. No Pix Automático, você também pode cancelar a autorização pelo app do seu banco. Não há multa nem fidelidade."],
             ["O que acontece se eu não assinar?", "Você continua entrando na conta, editando seu negócio e gerenciando o pagamento, mas os contatos, o chat e as parcerias ficam bloqueados e seu negócio fica oculto. Nenhum dado é apagado."],
-            ["Onde meu cartão fica guardado?", "No Stripe, um dos maiores processadores de pagamento do mundo. O AtlasBC nunca vê nem armazena os dados do cartão."],
+            ["Posso pagar com Pix?", "Sim, pelo Pix Automático: você autoriza uma vez no app do banco e a mensalidade é debitada todo mês, sem precisar pagar à mão. Também dá para usar cartão. Tudo é processado pelo Stripe, e o AtlasBC nunca vê seus dados de pagamento."],
           ].map(([q, a]) => (
             <Faq key={q} q={q} a={a} />
           ))}

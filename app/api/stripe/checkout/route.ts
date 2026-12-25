@@ -41,8 +41,8 @@ export async function POST(req: Request) {
   const coupon = member.referredCode && !row?.stripe_subscription_id ? await referralCoupon(stripe) : null;
 
   const base = siteUrl(req);
-  const session = await stripe.checkout.sessions.create({
-    mode: "subscription",
+  const params = {
+    mode: "subscription" as const,
     customer,
     client_reference_id: ctx.userId,
     line_items: [{ price, quantity: 1 }],
@@ -55,6 +55,15 @@ export async function POST(req: Request) {
     },
     success_url: `${base}/painel/assinatura?status=sucesso`,
     cancel_url: `${base}/painel/assinatura?status=cancelado`,
-  });
+  };
+  // Cartão ou Pix Automático. Se o Pix não estiver ativo na conta do Stripe, abre só com cartão em vez de falhar.
+  let session;
+  try {
+    session = await stripe.checkout.sessions.create({ ...params, allowed_payment_method_types: ["card", "pix"] });
+  } catch (e) {
+    if ((e as { type?: string }).type !== "StripeInvalidRequestError") throw e;
+    console.warn("[checkout] Pix indisponível, seguindo só com cartão:", (e as Error).message);
+    session = await stripe.checkout.sessions.create({ ...params, allowed_payment_method_types: ["card"] });
+  }
   return NextResponse.json({ url: session.url });
 }

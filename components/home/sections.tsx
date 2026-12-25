@@ -313,7 +313,7 @@ export function Pricing({ loggedIn }: { loggedIn: boolean }) {
                 </LinkButton>
               </Magnetic>
               <p className="mt-4 text-center text-xs text-white/45">
-                Tem um código de indicação? Ganhe {REFERRAL_PERCENT}% de desconto nas {REFERRAL_MONTHS} primeiras mensalidades. Pagamento processado pelo Stripe: seu cartão nunca passa pelo AtlasBC.
+                Tem um código de indicação? Ganhe {REFERRAL_PERCENT}% de desconto nas {REFERRAL_MONTHS} primeiras mensalidades. Pague com cartão ou Pix Automático, processados pelo Stripe.
               </p>
             </div>
           </div>

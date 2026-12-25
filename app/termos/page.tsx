@@ -65,7 +65,7 @@ export default function Page() {
       <section>
         <h2 id="assinatura">4. Assinatura e preço</h2>
         <p>
-          O acesso completo à rede custa <strong>{PRICE_LABEL} por mês</strong>, cobrados de forma recorrente no cartão, em reais. A cobrança é processada pelo Stripe; o {COMPANY.brand} não recebe nem armazena os dados do seu cartão.
+          O acesso completo à rede custa <strong>{PRICE_LABEL} por mês</strong>, cobrados de forma recorrente em reais, no cartão de crédito ou pelo Pix Automático (débito mensal autorizado no app do seu banco, que pode ser cancelado por lá a qualquer momento). A cobrança é processada pelo Stripe; o {COMPANY.brand} não recebe nem armazena os dados do seu cartão ou da sua conta bancária.
         </p>
         <p>
           Sem assinatura ativa (depois do mês grátis, se você tiver direito a ele), você continua entrando na conta, editando seu negócio e gerenciando o pagamento, mas o mapa, o diretório, o chat e as parcerias ficam bloqueados e seu negócio deixa de aparecer para os outros membros. Seus dados não são apagados por isso.
