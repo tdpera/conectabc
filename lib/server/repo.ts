@@ -172,6 +172,18 @@ export const supabaseRepo: Repo = {
   async listAdminIds() {
     return ok(await db().from("profiles").select("id").eq("is_admin", true)).map((r: any) => r.id);
   },
+  async getProfile(userId) {
+    const r = ok(await db().from("profiles").select("*").eq("id", userId).maybeSingle());
+    return r ? { id: r.id, email: r.email, name: r.name ?? "", isAdmin: !!r.is_admin, createdAt: r.created_at, notifyEmail: r.notify_email !== false } : null;
+  },
+  async updateProfile(userId, patch) {
+    const row: Record<string, unknown> = {};
+    if (patch.name !== undefined) row.name = patch.name;
+    if (patch.notifyEmail !== undefined) row.notify_email = patch.notifyEmail;
+    const res = await db().from("profiles").update(row).eq("id", userId);
+    if (res.error?.message?.includes("notify_email")) throw new RuleError("Preferência indisponível: falta aplicar a migração 0008 no banco.", 503);
+    ok(res);
+  },
   async listProfiles() {
     return (await pages((a, z) => db().from("profiles").select("*").order("created_at", { ascending: false }).order("id").range(a, z))).map((r) => ({
       id: r.id, email: r.email, name: r.name ?? "", isAdmin: !!r.is_admin, createdAt: r.created_at,

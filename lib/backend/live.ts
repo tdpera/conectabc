@@ -63,6 +63,26 @@ export const liveBackend: Backend = {
   async updatePassword(password) {
     authError((await sb().auth.updateUser({ password })).error);
   },
+  async updateProfile(patch) {
+    await rpc("updateProfile", patch);
+  },
+  async changePassword(current, next) {
+    if (current !== null) {
+      const email = (await sb().auth.getUser()).data.user?.email;
+      if (!email) throw new BackendError("Entre na sua conta.", 401);
+      const { error } = await sb().auth.signInWithPassword({ email, password: current });
+      if (error) throw new BackendError("A senha atual está incorreta.", 401);
+    }
+    const { error } = await sb().auth.updateUser({ password: next });
+    if (error && /different from the old|same/i.test(error.message)) throw new BackendError("A nova senha precisa ser diferente da atual.");
+    authError(error);
+  },
+  async changeEmail(email) {
+    const { error } = await sb().auth.updateUser({ email: email.trim().toLowerCase() }, { emailRedirectTo: `${origin()}/auth/callback?next=/painel/conta` });
+    if (error && /already|registered|exists/i.test(error.message)) throw new BackendError("Já existe uma conta com este e-mail.", 409);
+    authError(error);
+  },
+  exportMyData: () => rpc("exportData"),
   async deleteAccount() {
     await post("/api/account/delete");
     await sb().auth.signOut().catch(() => {});

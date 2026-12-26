@@ -83,6 +83,8 @@ export interface DemoDb {
   pendingCodes: Record<string, string>;
   /** Hashes de e-mails de contas excluídas que usaram vaga de fundador. */
   deletedFounders?: string[];
+  /** Preferências da conta (Minha conta). */
+  prefs?: Record<string, { notifyEmail: boolean }>;
   seededAt: number;
 }
 

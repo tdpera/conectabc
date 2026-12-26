@@ -32,6 +32,13 @@ export interface Backend {
   signOut(): Promise<void>;
   /** Exclui a conta logada e todos os dados dela. Irreversível. */
   deleteAccount(): Promise<void>;
+  /** Minha conta */
+  updateProfile(patch: { name?: string; notifyEmail?: boolean }): Promise<void>;
+  /** `current` é null para quem só entrou com Google e está criando a primeira senha. */
+  changePassword(current: string | null, next: string): Promise<void>;
+  /** Envia um link de confirmação ao novo e-mail; só muda depois do clique. */
+  changeEmail(email: string): Promise<void>;
+  exportMyData(): Promise<unknown>;
   demoLogin?(as: "member" | "admin" | "new"): Promise<void>;
   demoReset?(): Promise<void>;
 

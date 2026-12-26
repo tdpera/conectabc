@@ -28,7 +28,7 @@ const count = async (t: string, col: string, id: string) => (await db.query<{ n:
 beforeAll(async () => {
   db = new PGlite();
   await db.exec(STUB);
-  for (const f of ["0001_schema", "0002_rls", "0003_functions", "0004_grants", "0005_memberships", "0006_notifications", "0007_account_deletion"]) {
+  for (const f of ["0001_schema", "0002_rls", "0003_functions", "0004_grants", "0005_memberships", "0006_notifications", "0007_account_deletion", "0008_notification_prefs"]) {
     await db.exec(readFileSync(path.join(__dirname, `../supabase/migrations/${f}.sql`), "utf8").replace(/create extension[^;]+;/i, ""));
   }
   await db.exec(`insert into auth.users (id, email) values ('${A}', 'a@teste.com'), ('${B}', 'b@teste.com')`);

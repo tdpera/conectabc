@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import * as core from "@/lib/core";
 import { RuleError } from "@/lib/rules";
-import { serverConfigured } from "@/lib/server/supabase";
+import { adminClient, serverConfigured } from "@/lib/server/supabase";
 import { serverCtx } from "@/lib/server/ctx";
 import { getStripe, stripeMode, siteUrl } from "@/lib/server/stripe";
 import { notificationsEnabled } from "@/lib/server/notify";
@@ -17,17 +17,19 @@ const OPS: Record<string, (ctx: Awaited<ReturnType<typeof serverCtx>>, b: Body, 
     const offer = await core.offer(ctx).catch(() => null);
     const paymentsLive = stripeMode() === "live";
     if (!ctx.userId) return { user: null, business: null, subscription: null, entitled: false, membership: null, referrals: 0, pendingCode: null, offer, paymentsLive };
-    const [business, subscription, entitled, membership] = await Promise.all([
+    const [business, subscription, entitled, membership, profile] = await Promise.all([
       ctx.repo.getBusinessByOwner(ctx.userId),
       ctx.repo.getSubscription(ctx.userId),
       ctx.isEntitled(ctx.userId),
       ctx.repo.getMembership(ctx.userId),
+      ctx.repo.getProfile?.(ctx.userId).catch(() => null) ?? null,
     ]);
     return {
-      user: { id: ctx.userId, email: ctx.email ?? "", name: ctx.name ?? ctx.email?.split("@")[0] ?? "", isAdmin: ctx.isAdmin },
+      user: { id: ctx.userId, email: ctx.email ?? "", name: profile?.name || ctx.name || ctx.email?.split("@")[0] || "", isAdmin: ctx.isAdmin, hasPassword: ctx.hasPassword },
       business, subscription, entitled, membership,
       referrals: membership ? await ctx.repo.countReferrals(membership.referralCode) : 0,
       pendingCode: ctx.pendingCode, offer, paymentsLive,
+      prefs: { notifyEmail: profile?.notifyEmail !== false },
     };
   },
   directory: (ctx) => core.directory(ctx),
@@ -42,6 +44,18 @@ const OPS: Record<string, (ctx: Awaited<ReturnType<typeof serverCtx>>, b: Body, 
   propose: (ctx, b) => core.propose(ctx, String(b.id), b.type, b.intro),
   respond: (ctx, b) => core.respond(ctx, String(b.id), b.accept === true),
   cancel: (ctx, b) => core.cancel(ctx, String(b.id)),
+  async updateProfile(ctx, b) {
+    const patch = await core.updateMyProfile(ctx, { name: b.name, notifyEmail: b.notifyEmail });
+    if (patch.name && ctx.userId) {
+      // mantém o nome do login igual ao do perfil
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const admin = (adminClient() as any).auth.admin;
+      const { data } = await admin.getUserById(ctx.userId);
+      await admin.updateUserById(ctx.userId, { user_metadata: { ...(data?.user?.user_metadata ?? {}), name: patch.name } });
+    }
+    return patch;
+  },
+  exportData: (ctx) => core.exportMyData(ctx),
   async admin(ctx, _b, req) {
     const stripe = getStripe();
     let priceOk = false;

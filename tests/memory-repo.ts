@@ -59,6 +59,11 @@ export function memoryRepo(seed: { businesses?: Business[]; subs?: Subscription[
     foundersUsed: async () => db.used,
     listAdminIds: async () => db.profiles.filter((p) => p.isAdmin).map((p) => p.id),
     listProfiles: async () => db.profiles,
+    getProfile: async (u) => db.profiles.find((p) => p.id === u) ?? null,
+    updateProfile: async (u, patch) => {
+      const p = db.profiles.find((x) => x.id === u);
+      if (p) Object.assign(p, patch);
+    },
     activityCounts: async () => ({
       accepted: db.partnerships.filter((p) => p.status === "accepted").length,
       pending: db.partnerships.filter((p) => p.status === "pending").length,

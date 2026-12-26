@@ -24,9 +24,10 @@ export async function sendNotification(ev: NotifyEvent): Promise<void> {
   if (countErr) throw new Error(`notification_log: ${countErr.message}`); // migração 0006 ainda não aplicada
   if (!underDailyCap(count ?? 0, cap())) return;
 
-  const { data: profile } = await db.from("profiles").select("email").eq("id", ev.recipientId).maybeSingle();
+  // select("*"): funciona mesmo antes da migração 0008 (sem a coluna, vale "sim").
+  const { data: profile } = await db.from("profiles").select("*").eq("id", ev.recipientId).maybeSingle();
   const to = profile?.email as string | undefined;
-  if (!to) return;
+  if (!to || profile?.notify_email === false) return;
 
   const { subject, html, text } = buildEmail(ev, siteUrl());
   const res = await fetch("https://api.resend.com/emails", {

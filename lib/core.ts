@@ -6,7 +6,7 @@
 import { FOUNDER_LIMIT, freeActive, normalizeCode, PRICE_CENTS } from "./plan";
 import {
   assertCanCancel, assertCanMessage, assertCanPropose, assertCanRespond, introSchema,
-  messageSchema, parseBusiness, parseOrThrow, RuleError, subscriptionEntitles, toPublic,
+  messageSchema, parseBusiness, parseOrThrow, profileSchema, RuleError, subscriptionEntitles, toPublic,
 } from "./rules";
 import type {
   AdminStats, Business, BusinessInput, Conversation, Membership, Message, Offer, Partnership,
@@ -51,6 +51,8 @@ export interface Repo {
   foundersUsed(): Promise<number>;
   listAdminIds(): Promise<string[]>;
   listProfiles(): Promise<Profile[]>;
+  getProfile?(userId: string): Promise<Profile | null>;
+  updateProfile?(userId: string, patch: { name?: string; notifyEmail?: boolean }): Promise<void>;
   activityCounts(): Promise<{ accepted: number; pending: number; messages: number }>;
 }
 
@@ -298,3 +300,36 @@ export async function adminStats(ctx: Ctx, config: AdminStats["config"], mode: A
 }
 
 export type { PublicBusiness };
+
+/** Minha conta: nome e preferência de notificações. */
+export async function updateMyProfile(ctx: Ctx, input: unknown): Promise<{ name?: string; notifyEmail?: boolean }> {
+  const uid = await requireUser(ctx);
+  const patch = parseOrThrow(profileSchema, input);
+  if (!ctx.repo.updateProfile) throw new RuleError("Indisponível no momento.", 501);
+  if (patch.name === undefined && patch.notifyEmail === undefined) return patch;
+  await ctx.repo.updateProfile(uid, patch);
+  return patch;
+}
+
+/** LGPD (portabilidade): tudo o que guardamos sobre quem está logado. */
+export async function exportMyData(ctx: Ctx) {
+  const uid = await requireUser(ctx);
+  const [profile, business, membership, subscription, messages] = await Promise.all([
+    ctx.repo.getProfile ? ctx.repo.getProfile(uid) : null,
+    ctx.repo.getBusinessByOwner(uid),
+    ctx.repo.getMembership(uid),
+    ctx.repo.getSubscription(uid),
+    ctx.repo.listMessagesForUser(uid),
+  ]);
+  const partnerships = business ? await ctx.repo.listPartnershipsForBusiness(business.id) : [];
+  return {
+    geradoEm: ctx.now.toISOString(),
+    sobre: "Cópia dos seus dados no AtlasBC (LGPD, art. 18). Os dados do cartão e do Pix ficam só com o Stripe e o seu banco.",
+    conta: profile ? { id: profile.id, email: profile.email, nome: profile.name, criadaEm: profile.createdAt, notificacoesPorEmail: profile.notifyEmail !== false } : { id: uid },
+    adesao: membership,
+    assinatura: subscription,
+    negocio: business,
+    mensagens: messages.map((m) => ({ ...m, enviadaPorMim: m.senderId === uid })),
+    parcerias: partnerships,
+  };
+}

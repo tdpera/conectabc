@@ -108,7 +108,8 @@ export default function Page() {
         <ul>
           <li>confirmação de que tratamos seus dados e acesso a eles;</li>
           <li>correção de dados incompletos ou errados (a maioria você mesmo corrige em <Link href="/painel/meu-negocio">Meu negócio</Link>);</li>
-          <li>exclusão da conta e dos dados (você mesmo faz em <Link href="/painel/conta">Minha conta → Excluir minha conta</Link>), portabilidade, ou informação sobre com quem os compartilhamos;</li>
+          <li>exclusão da conta e dos dados, e portabilidade (uma cópia dos seus dados). Você mesmo faz as duas coisas em <Link href="/painel/conta">Minha conta</Link>;</li>
+          <li>informação sobre com quem compartilhamos seus dados;</li>
           <li>revogação de um consentimento.</li>
         </ul>
         <p>

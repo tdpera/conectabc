@@ -194,6 +194,18 @@ const repo: Repo = {
   async listProfiles() {
     return clone(load().users.map((u) => ({ ...u, createdAt: null })));
   },
+  async getProfile(userId) {
+    const u = load().users.find((x) => x.id === userId);
+    return u ? { ...clone(u), createdAt: null, notifyEmail: load().prefs?.[userId]?.notifyEmail !== false } : null;
+  },
+  async updateProfile(userId, patch) {
+    const db = load();
+    const u = db.users.find((x) => x.id === userId);
+    if (!u) return;
+    if (patch.name !== undefined) u.name = patch.name;
+    if (patch.notifyEmail !== undefined) db.prefs = { ...(db.prefs ?? {}), [userId]: { notifyEmail: patch.notifyEmail } };
+    save();
+  },
   async activityCounts() {
     const d = load();
     const n = (s: string) => d.partnerships.filter((p) => p.status === s).length;
@@ -288,7 +300,7 @@ export const demoBackend: Backend = {
     if (!user) return { user: null, business: null, subscription: null, entitled: false, membership: null, referrals: 0, pendingCode: null, offer };
     const membership = await repo.getMembership(user.id);
     return {
-      user: { id: user.id, email: user.email, name: user.name, isAdmin: user.isAdmin },
+      user: { id: user.id, email: user.email, name: user.name, isAdmin: user.isAdmin, hasPassword: true },
       business: await repo.getBusinessByOwner(user.id),
       subscription: await repo.getSubscription(user.id),
       entitled: await c.isEntitled(user.id),
@@ -296,6 +308,7 @@ export const demoBackend: Backend = {
       referrals: membership ? await repo.countReferrals(membership.referralCode) : 0,
       pendingCode: load().pendingCodes[user.id] ?? null,
       offer,
+      prefs: { notifyEmail: load().prefs?.[user.id]?.notifyEmail !== false },
     };
   },
 
@@ -347,6 +360,36 @@ export const demoBackend: Backend = {
   async signOut() {
     setSession(null);
     save();
+  },
+  async updateProfile(patch) {
+    await wait(300);
+    const c = ctx();
+    await core.updateMyProfile(c, patch);
+  },
+  async changePassword(current, next) {
+    await wait(400);
+    const id = sessionUserId();
+    const u = users().find((x) => x.id === id);
+    if (!u) throw new BackendError("Entre na sua conta.", 401);
+    const pw = passwords()[u.email] ?? (u.id === DEMO_USER.id || u.id === DEMO_ADMIN.id ? "demo1234" : undefined);
+    if (current !== null && current !== pw) throw new BackendError("A senha atual está incorreta.", 401);
+    setPassword(u.email, next);
+  },
+  async changeEmail(email) {
+    await wait(400);
+    const e = email.trim().toLowerCase();
+    const id = sessionUserId();
+    const db = load();
+    const u = db.users.find((x) => x.id === id);
+    if (!u) throw new BackendError("Entre na sua conta.", 401);
+    if (db.users.some((x) => x.email === e && x.id !== u.id)) throw new BackendError("Já existe uma conta com este e-mail.", 409);
+    const pw = passwords()[u.email];
+    u.email = e;
+    if (pw) setPassword(e, pw);
+    save();
+  },
+  async exportMyData() {
+    return core.exportMyData(ctx());
   },
   async deleteAccount() {
     await wait(500);

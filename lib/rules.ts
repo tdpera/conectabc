@@ -60,6 +60,13 @@ export function toPublic(b: Business): PublicBusiness {
   };
 }
 
+export const profileSchema = z
+  .object({
+    name: z.string().trim().min(2, "Informe seu nome.").max(80, "Máximo de 80 caracteres.").optional(),
+    notifyEmail: z.boolean().optional(),
+  })
+  .strict();
+
 export const messageSchema = z.string().trim().min(1, "Escreva uma mensagem.").max(2000, "Máximo de 2.000 caracteres.");
 export const introSchema = z.string().trim().min(10, "Escreva uma apresentação (mín. 10 caracteres).").max(1500, "Máximo de 1.500 caracteres.");
 

@@ -106,6 +106,8 @@ export interface SessionUser {
   email: string;
   name: string;
   isAdmin: boolean;
+  /** Tem senha (conta por e-mail). Quem entrou só com Google ainda não tem. */
+  hasPassword?: boolean;
 }
 
 export interface Session {
@@ -121,6 +123,7 @@ export interface Session {
   offer: Offer | null;
   /** Pagamento pelo cartão aberto aos membros (chaves live do Stripe). Ausente = aberto. */
   paymentsLive?: boolean;
+  prefs?: { notifyEmail: boolean };
 }
 
 export interface Conversation {
@@ -136,6 +139,8 @@ export interface Profile {
   isAdmin: boolean;
   /** null na demonstração, que não guarda a data da conta. */
   createdAt: string | null;
+  /** Recebe e-mails de notificação (mensagens e parcerias). Padrão: sim. */
+  notifyEmail?: boolean;
 }
 
 /** Uma conta cadastrada; `business` é null enquanto ela não registrou o negócio. */

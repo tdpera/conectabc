@@ -12,7 +12,7 @@ export async function currentUser() {
   return data.user ?? null;
 }
 
-export async function serverCtx(): Promise<Ctx & { email: string | null; name: string | null; pendingCode: string | null }> {
+export async function serverCtx(): Promise<Ctx & { email: string | null; name: string | null; pendingCode: string | null; hasPassword: boolean }> {
   const user = await currentUser();
   let isAdmin = false;
   if (user) {
@@ -31,5 +31,7 @@ export async function serverCtx(): Promise<Ctx & { email: string | null; name: s
     pendingCode: normalizeCode(user?.user_metadata?.referral_code),
     email: user?.email ?? null,
     name: (user?.user_metadata?.name as string) ?? null,
+    // Conta criada por e-mail tem senha; quem só entrou com Google ainda não.
+    hasPassword: ((user?.app_metadata?.providers as string[] | undefined) ?? [user?.app_metadata?.provider ?? "email"]).includes("email"),
   };
 }
