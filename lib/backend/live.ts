@@ -63,6 +63,10 @@ export const liveBackend: Backend = {
   async updatePassword(password) {
     authError((await sb().auth.updateUser({ password })).error);
   },
+  async deleteAccount() {
+    await post("/api/account/delete");
+    await sb().auth.signOut().catch(() => {});
+  },
   async signOut() {
     await sb().auth.signOut();
   },

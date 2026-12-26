@@ -98,7 +98,7 @@ export default function Page() {
       <section>
         <h2 id="retencao">7. Por quanto tempo guardamos</h2>
         <p>
-          Guardamos os dados enquanto sua conta existir. Se a assinatura acabar, os dados continuam guardados para você poder voltar, a menos que peça a exclusão. Quando a conta é excluída, apagamos os dados, exceto os que a lei manda manter (por exemplo, registros de cobrança e fiscais, e registros de acesso pelo prazo do Marco Civil da Internet).
+          Guardamos os dados enquanto sua conta existir. Se a assinatura acabar, os dados continuam guardados para você poder voltar, a menos que peça a exclusão. Quando a conta é excluída (em Minha conta, a qualquer momento), apagamos os dados, exceto os que a lei manda manter (por exemplo, registros de cobrança e fiscais, e registros de acesso pelo prazo do Marco Civil da Internet).
         </p>
       </section>
 
@@ -108,7 +108,7 @@ export default function Page() {
         <ul>
           <li>confirmação de que tratamos seus dados e acesso a eles;</li>
           <li>correção de dados incompletos ou errados (a maioria você mesmo corrige em <Link href="/painel/meu-negocio">Meu negócio</Link>);</li>
-          <li>exclusão da conta e dos dados, portabilidade, ou informação sobre com quem os compartilhamos;</li>
+          <li>exclusão da conta e dos dados (você mesmo faz em <Link href="/painel/conta">Minha conta → Excluir minha conta</Link>), portabilidade, ou informação sobre com quem os compartilhamos;</li>
           <li>revogação de um consentimento.</li>
         </ul>
         <p>

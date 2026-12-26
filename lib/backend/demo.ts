@@ -7,6 +7,7 @@ import * as core from "../core";
 import type { Repo } from "../core";
 import { buildSeed, DEMO_ADMIN, DEMO_DB_VERSION, DEMO_USER, type DemoDb } from "../seed";
 import { now } from "../clock";
+import { emailHash } from "../account";
 import { addMonth, checkoutTrialEnd, FOUNDER_LIMIT, freeActive, normalizeCode, PRICE_CENTS } from "../plan";
 import { RuleError, subscriptionEntitles } from "../rules";
 import type { Backend } from "./types";
@@ -178,6 +179,9 @@ const repo: Repo = {
     save();
     return clone(row);
   },
+  async usedFounderBefore(email) {
+    return (load().deletedFounders ?? []).includes(await emailHash(email));
+  },
   async countReferrals(code) {
     return load().memberships.filter((m) => m.referredCode === code).length;
   },
@@ -204,6 +208,7 @@ function ctx(): core.Ctx {
     repo,
     userId: user?.id ?? null,
     isAdmin: !!user?.isAdmin,
+    email: user?.email ?? null,
     now: now(),
     async isEntitled(userId) {
       const u = load().users.find((x) => x.id === userId);
@@ -340,6 +345,30 @@ export const demoBackend: Backend = {
     if (u) setPassword(u.email, password);
   },
   async signOut() {
+    setSession(null);
+    save();
+  },
+  async deleteAccount() {
+    await wait(500);
+    const db = load();
+    const id = sessionUserId();
+    const user = db.users.find((u) => u.id === id);
+    if (!user) throw new BackendError("Entre na sua conta.", 401);
+    const biz = db.businesses.find((b) => b.ownerId === user.id);
+    const member = db.memberships.find((m) => m.userId === user.id);
+    if (member?.founderNumber != null) db.deletedFounders = [...(db.deletedFounders ?? []), await emailHash(user.email)];
+    db.users = db.users.filter((u) => u.id !== user.id);
+    db.businesses = db.businesses.filter((b) => b.ownerId !== user.id);
+    db.messages = db.messages.filter((m) => m.senderId !== user.id && m.recipientId !== user.id && (!biz || (m.senderBusinessId !== biz.id && m.recipientBusinessId !== biz.id)));
+    db.partnerships = db.partnerships.filter((p) => p.requesterId !== user.id && p.recipientId !== user.id);
+    db.subscriptions = db.subscriptions.filter((s) => s.userId !== user.id);
+    db.memberships = db.memberships.filter((m) => m.userId !== user.id);
+    delete db.pendingCodes[user.id];
+    const pw = passwords();
+    delete pw[user.email.toLowerCase()];
+    try {
+      localStorage.setItem(PW_KEY, JSON.stringify(pw));
+    } catch {}
     setSession(null);
     save();
   },

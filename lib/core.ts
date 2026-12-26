@@ -45,6 +45,8 @@ export interface Repo {
   listMemberships(): Promise<Membership[]>;
   /** Idempotente e atômico: a vaga gratuita é numerada e nunca passa do limite. */
   claimMembership(userId: string, code: string | null, founder: boolean): Promise<Membership>;
+  /** Este e-mail já teve uma conta excluída que usou vaga de fundador? (opcional) */
+  usedFounderBefore?(email: string): Promise<boolean>;
   countReferrals(code: string): Promise<number>;
   foundersUsed(): Promise<number>;
   listAdminIds(): Promise<string[]>;
@@ -56,6 +58,7 @@ export interface Ctx {
   repo: Repo;
   userId: string | null;
   isAdmin: boolean;
+  email?: string | null;
   now: Date;
   /** Verifica (ao vivo, no servidor) se o dono tem acesso à rede. */
   isEntitled(userId: string): Promise<boolean>;
@@ -133,8 +136,12 @@ export async function saveMyBusiness(ctx: Ctx, input: unknown, referralCode?: un
     code = normalizeCode(referralCode);
     if (!code || !(await checkReferral(ctx, code))) throw new RuleError("Código de indicação inválido. Confira ou deixe em branco.");
   }
+  // Quem excluiu a conta e volta com o mesmo e-mail não ganha um segundo mês grátis.
+  const usedBefore = !existing && ctx.email && ctx.repo.usedFounderBefore
+    ? await ctx.repo.usedFounderBefore(ctx.email).catch(() => false)
+    : false;
   // Entra na rede antes de inserir: se algo falhar, salvar de novo não gasta outra vaga.
-  await ctx.repo.claimMembership(uid, code, !ctx.isAdmin);
+  await ctx.repo.claimMembership(uid, code, !ctx.isAdmin && !usedBefore);
   ctx.onMembership?.(uid);
   if (existing) return ctx.repo.updateBusiness(existing.id, uid, data);
   return ctx.repo.insertBusiness({ ...data, ownerId: uid, isVisible: true });

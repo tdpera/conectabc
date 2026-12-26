@@ -5,7 +5,7 @@ import { clsx } from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import {
-  Compass, Handshake, Home, LogOut, Menu, MessagesSquare, Shield, Store, CreditCard, X, ChevronDown,
+  Compass, Handshake, Home, LogOut, Menu, MessagesSquare, Shield, Store, CreditCard, X, ChevronDown, UserRound,
 } from "lucide-react";
 import { Logo } from "./logo";
 import { useApp } from "./providers";
@@ -192,6 +192,7 @@ export function Header() {
                         <div className="my-1 h-px bg-line" />
                         <MenuLink href="/painel/assinatura" icon={CreditCard}>Assinatura</MenuLink>
                         <MenuLink href="/painel/meu-negocio" icon={Store}>Meu negócio</MenuLink>
+                        <MenuLink href="/painel/conta" icon={UserRound}>Minha conta</MenuLink>
                         {user.isAdmin && <MenuLink href="/admin" icon={Shield}>Painel administrativo</MenuLink>}
                         <button onClick={signOut} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-coral-deep hover:bg-coral/10" role="menuitem">
                           <LogOut className="size-4" /> Sair

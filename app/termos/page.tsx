@@ -97,7 +97,7 @@ export default function Page() {
           Você pode cancelar a qualquer momento em <strong>Assinatura → Gerenciar pagamento e cancelamento</strong>. Não há multa nem fidelidade. Após o cancelamento, o acesso continua até o fim do período já pago e não há cobrança seguinte.
         </p>
         <p>
-          Se quiser excluir a conta e os dados do seu negócio, peça pelo <Link href="/contato">contato</Link>. Alguns registros podem ser mantidos pelo tempo exigido em lei, como os de cobrança.
+          Você pode excluir a conta e os dados do seu negócio a qualquer momento em <Link href="/painel/conta">Minha conta → Excluir minha conta</Link>, ou pedir pelo <Link href="/contato">contato</Link>. A exclusão cancela a assinatura na hora. Alguns registros podem ser mantidos pelo tempo exigido em lei, como os de cobrança.
         </p>
       </section>
 

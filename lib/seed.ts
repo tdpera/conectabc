@@ -81,6 +81,8 @@ export interface DemoDb {
   memberships: Membership[];
   foundersUsed: number;
   pendingCodes: Record<string, string>;
+  /** Hashes de e-mails de contas excluídas que usaram vaga de fundador. */
+  deletedFounders?: string[];
   seededAt: number;
 }
 

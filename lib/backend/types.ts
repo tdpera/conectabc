@@ -30,6 +30,8 @@ export interface Backend {
   requestPasswordReset(email: string): Promise<void>;
   updatePassword(password: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Exclui a conta logada e todos os dados dela. Irreversível. */
+  deleteAccount(): Promise<void>;
   demoLogin?(as: "member" | "admin" | "new"): Promise<void>;
   demoReset?(): Promise<void>;
 

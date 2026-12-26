@@ -1,4 +1,5 @@
 import "server-only";
+import { emailHash } from "../account";
 import type { Repo } from "../core";
 import { RuleError } from "../rules";
 import type { Business, BusinessInput, Membership, Message, Partnership, Subscription } from "../types";
@@ -154,6 +155,11 @@ export const supabaseRepo: Repo = {
     if (res.error?.message?.includes("codigo_invalido")) throw new RuleError("Código de indicação inválido. Confira ou deixe em branco.");
     const r = ok(res);
     return MB(Array.isArray(r) ? r[0] : r);
+  },
+  async usedFounderBefore(email) {
+    const { data, error } = await db().from("deleted_accounts").select("used_founder").eq("email_hash", await emailHash(email)).maybeSingle();
+    if (error) return false; // migração 0007 ainda não aplicada
+    return !!data?.used_founder;
   },
   async countReferrals(code) {
     const res = await db().from("memberships").select("*", { count: "exact", head: true }).eq("referred_code", code);
