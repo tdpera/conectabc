@@ -12,7 +12,7 @@ export const COMPANY = {
    */
   kind: "cpf" as "cpf" | "cnpj",
   /** Pessoa física responsável (modo "cpf"). */
-  responsible: "[SEU NOME COMPLETO]",
+  responsible: "Thiago Dabul Pereira",
   city: "Balneário Camboriú – SC",
   /** Empresa (modo "cnpj"). */
   legalName: "[RAZÃO SOCIAL]",
