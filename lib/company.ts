@@ -18,11 +18,11 @@ export const COMPANY = {
   legalName: "[RAZÃO SOCIAL]",
   cnpj: "[CNPJ]",
   address: "[ENDEREÇO], Balneário Camboriú – SC",
-  email: "[E-MAIL]",
-  /** Instagram oficial (aparece no panfleto). */
-  instagram: "@atlasbc",
-  /** Somente dígitos com DDI, ex.: 5547999998888 */
-  whatsapp: "[WHATSAPP]",
+  email: "atlasbc.contato@gmail.com",
+  /** Instagram oficial (aparece no panfleto e no Contato). Vazio = não mostra. */
+  instagram: "",
+  /** Somente dígitos com DDI, ex.: 5547999998888. Vazio = não mostra. */
+  whatsapp: "",
   /** Data da última atualização dos documentos legais (AAAA-MM-DD). */
   updatedAt: "2026-12-21",
   /** Foro para disputas. */

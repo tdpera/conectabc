@@ -1,6 +1,7 @@
 import "server-only";
 import { buildEmail, underDailyCap, type NotifyEvent } from "../notifications";
 import { siteUrl } from "./stripe";
+import { publicEmail } from "../company";
 import { adminClient } from "./supabase";
 
 /** Notificações por e-mail (Resend). Sem RESEND_API_KEY, nada é enviado e nada quebra. */
@@ -33,7 +34,8 @@ export async function sendNotification(ev: NotifyEvent): Promise<void> {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: process.env.NOTIFY_FROM || "AtlasBC <contato@atlasbc.com.br>", to: [to], subject, html, text }),
+    // Respostas vão para o e-mail público de contato (o remetente do domínio não tem caixa de entrada).
+    body: JSON.stringify({ from: process.env.NOTIFY_FROM || "AtlasBC <contato@atlasbc.com.br>", to: [to], reply_to: publicEmail() ?? undefined, subject, html, text }),
     signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`resend ${res.status}: ${(await res.text()).slice(0, 200)}`);

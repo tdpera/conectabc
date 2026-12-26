@@ -116,6 +116,7 @@ function Contacts({ host, small }: { host: string; small?: boolean }) {
   return (
     <p style={{ fontSize: small ? "2.6mm" : "3.2mm", color: "#3c5a61" }}>
       <strong style={{ color: "#03222b" }}>{host}</strong>
+      {!isPlaceholder(COMPANY.email) && <> · {COMPANY.email}</>}
       {COMPANY.instagram && <> · {COMPANY.instagram}</>}
       {wa && <> · WhatsApp {wa}</>}
     </p>
